@@ -40,4 +40,4 @@ At the eight extreme folds, Ercolano returned a measurable depth more often than
 - [Pinned example dependencies](requirements-review.txt)
 - [BSD 3-Clause license](LICENSE) and [data and software credits](NOTICE.md)
 
-Dr. Rosario Patanè, independent researcher. AI tools assisted with software development, experiments, analysis and drafting.
+Dr. Rosario Patanè. AI tools assisted with software development, experiments, analysis and drafting.
