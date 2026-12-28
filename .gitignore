@@ -1,0 +1,7 @@
+.venv-ercolano/
+runs/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/

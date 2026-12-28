@@ -1,0 +1,13 @@
+# Wheels for the demonstration. The numerical tables only require Python.
+numpy==2.3.5
+scipy==1.17.0
+Pillow==13.0.0
+matplotlib==3.10.8
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.61.1
+kiwisolver==1.4.9
+packaging==26.4
+pyparsing==3.3.2
+python-dateutil==4.0.0
+tzdata==2026.6

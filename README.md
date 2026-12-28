@@ -1,0 +1,43 @@
+# Ercolano 1.16
+
+Ercolano corrects local drift in a traced papyrus surface. It applies when an operator can still follow the same sheet in adjacent CT slices, particularly along a moderate bend.
+
+The operator marks points on that sheet in Volume Cartographer (VC3D). Ercolano adjusts the surface between the points and saves a separate `tifxyz` segment. The operator can compare the original trace and the proposed correction on the same slice before choosing which surface to use.
+
+## Software example and result verification
+
+Extract the ZIP and open the folder containing `run.py`. Use Python 3.12 with `venv` and `pip`. The first full run downloads packages into a local environment. It requires neither a GPU nor the original scans.
+
+| System | Start |
+|---|---|
+| Windows | Double-click `Run.cmd` |
+| macOS | Double-click `Run.command` if permitted, or run `python3 run.py` in Terminal |
+| Linux | Run `python3 run.py` |
+
+The program checks 460 reported rates against the saved counts, rebuilds the table for five scrolls, runs ten software tests and applies the correction to an artificial surface. Each run writes a new folder under `runs/`. Open `summary.md` for the table and `check.png` for the example.
+
+For the numerical checks alone, run the following command offline with Python 3.10 or later.
+
+```sh
+python3 run.py --tables-only
+```
+
+The [usage guide](USAGE.md) covers the input files, correction of a real segment, output interpretation and scope of reproduction. The [evaluation protocol](EVALUATION.md) gives the measurements, settings and limitations.
+
+## Depth errors on moderate bends
+
+We compared three corrections on eight sites from PHerc. 306B and 1447. In each trial, we supplied the same ten simulated guide points to Ercolano and to VC3D, either separately or as an ordered group. We measured depth at other positions. A voxel is one cell in the 3D scan.
+
+![Within five voxels of the reference, the original trace matched at 72.46% of test points, VC3D with separate guides at 85.43%, VC3D with grouped guides at 87.06% and Ercolano at 88.82%.](comparison.png)
+
+Each site contributed equally after averaging five trials. At five voxels, the average difference remained positive when we omitted each site in turn. Both 95% intervals for the eight moderate sites include zero. One site accounted for the reduction in errors over ten voxels.
+
+At the eight extreme folds, Ercolano returned a measurable depth more often than either VC3D setting, but also made more errors over ten voxels. A trace can switch to another sheet at a tight fold. The measurements assess geometry. We did not test reading success or editing time.
+
+## Files and attribution
+
+- [Counts by trial](counts.csv) and [aggregate measurements](results.csv)
+- [Pinned example dependencies](requirements-review.txt)
+- [BSD 3-Clause license](LICENSE) and [data and software credits](NOTICE.md)
+
+Dr. Rosario Patanè, independent researcher. AI tools assisted with software development, experiments, analysis and drafting.
