@@ -13,3 +13,7 @@ Credit for the reference meshes goes to the Vesuvius Challenge contributors, [Li
 ## Prior work and dependencies
 
 [VC3D](https://github.com/ScrollPrize/villa/tree/f7756c758c450880389ca0e48acc0d3a95b43099/volume-cartographer) supports [point corrections](https://github.com/ScrollPrize/villa/blob/f7756c758c450880389ca0e48acc0d3a95b43099/volume-cartographer/docs/grow_patch_point_corrections.md). Its [Manual Add implementation](https://github.com/ScrollPrize/villa/blob/f7756c758c450880389ca0e48acc0d3a95b43099/volume-cartographer/apps/VC3D/segmentation/tools/ManualAddTool.cpp) already uses splines for surface extension. The comparative experiments ran external VC3D command-line processes. No part of VC3D is shipped here. NumPy, [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html), Pillow and optional Matplotlib are separately installed under their own licenses.
+
+## Reading case study
+
+The [follow-up analysis](READING.md) uses the already published tracing and surfaces of Liam Warner and Nicola Bodill on PHerc. 306B, the M7 surface predictions credited above, and the Reader V3, V4 and V5 models of Domenico Russo. We include paired counts, a chart of these counts and our comparison code. No external model or input array is bundled.

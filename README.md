@@ -32,7 +32,19 @@ We compared three corrections on eight sites from PHerc. 306B and 1447. In each 
 
 Each site contributed equally after averaging five trials. At five voxels, the average difference remained positive when we omitted each site in turn. Both 95% intervals for the eight moderate sites include zero. One site accounted for the reduction in errors over ten voxels.
 
-At the eight extreme folds, Ercolano returned a measurable depth more often than either VC3D setting, but also made more errors over ten voxels. A trace can switch to another sheet at a tight fold. The measurements assess geometry. We did not test reading success or editing time.
+At the eight extreme folds, Ercolano returned a measurable depth more often than either VC3D setting, but also made more errors over ten voxels. A trace can switch to another sheet at a tight fold. The measurements assess geometry. We did not measure editing time or the number of letters read.
+
+## Does correcting a surface help an ink reader?
+
+We revisited a known surface error on PHerc. 306B documented by [Liam Warner and Nicola Bodill](https://github.com/SirProdigle/pherc0306b-first-letters/tree/7e40c10c231b8ebe4c9ce6dbc92e4f931bee1ab3). In this separate case study, we used the 1.16 spline on a local depth grid with 46 guides from an existing spiral surface. We compared each reader's strongest responses with a published tracing, keeping the number selected fixed within each comparison.
+
+![PHerc. 306B. The spline recovered more marked pixels than the initial surface in each example. The M7-based surface led on the compact omicron with Reader V5. The spline led on the adjacent region with Reader V4.](reading.png)
+
+On the compact omicron, Reader V5 recovered 7,596 marked pixels and lost 2,689 after correction. Overlap rose from 34,494 to 39,401 of 43,952 marked pixels. The M7-based surface reached 39,972. On the adjacent region with Reader V4, Ercolano reached 39,089 of 52,874, ahead of the M7-based surface (38,244) and the published touch-up (38,129).
+
+The two omicron views overlap. This was a targeted check on a known letter. The size of the tracing sets the selection budget, and the surface methods use different information. These measurements do not establish a new reading or a general advantage over other methods.
+
+See the [case study and limitations](READING.md) and [all 18 paired comparisons](reading_counts.csv). Run `python3 compare_reading.py` with NumPy to check the counts, or supply your own aligned maps to measure gains and losses.
 
 ## Files and attribution
 
