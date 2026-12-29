@@ -4,6 +4,16 @@ Ercolano corrects local drift in a traced papyrus surface. It applies when an op
 
 The operator marks points on that sheet in Volume Cartographer (VC3D). Ercolano adjusts the surface between the points and saves a separate `tifxyz` segment. The operator can compare the original trace and the proposed correction on the same slice before choosing which surface to use.
 
+## Where the correction helps
+
+We tested 16 sites on PHerc. 306B and 1447 using the same ten simulated guides per trial for each correction. We repeated the placement five times per site. The initial trace is shown for reference. With each site weighted equally, we found a depth within five voxels of the reference at 61.51% of test positions with Ercolano and 55.92% with separate VC3D guides. Ercolano exceeded both VC3D results at nine sites, tied both at three and fell below both at two. The other two sites gave mixed results.
+
+![Depth agreement, large errors and missing depths over 1,080 repeated checks per method.](depth_outcomes.svg)
+
+Retaining more measurable positions helps explain the difference. On extreme folds we also recorded more errors beyond ten voxels than either VC3D setting. Check the sheet on adjacent slices before accepting an edit.
+
+[See all 16 sites](depth_sites.svg). Run `python plot_depth.py` to check the plotted rates and rebuild both figures from the saved counts. The [evaluation protocol](EVALUATION.md) describes the reference surfaces and the limitations of these tests.
+
 ## Software example and result verification
 
 Extract the ZIP and open the folder containing `run.py`. Use Python 3.12 with `venv` and `pip`. The first full run downloads packages into a local environment. It requires neither a GPU nor the original scans.
@@ -33,6 +43,10 @@ We compared three corrections on eight sites from PHerc. 306B and 1447. In each 
 Each site contributed equally after averaging five trials. At five voxels, the average difference remained positive when we omitted each site in turn. Both 95% intervals for the eight moderate sites include zero. One site accounted for the reduction in errors over ten voxels.
 
 At the eight extreme folds, Ercolano returned a measurable depth more often than either VC3D setting, but also made more errors over ten voxels. A trace can switch to another sheet at a tight fold. The measurements assess geometry. We did not measure editing time or the number of letters read.
+
+## Optional CPU optimization
+
+We can now check each withheld guide using only the vertices that contribute to its interpolated depth. On synthetic 65 × 65 meshes with 30 guides, median correction time fell from 120.19 to 45.22 ms on one logical CPU. All 140 paired tests across seven configurations produced identical vertex arrays. On 7 × 7 meshes, the new path was faster in only 10 of 20 pairs. See the [benchmark, raw timings and limitations](CPU.md) before enabling `--local-loo` in spline mode.
 
 ## Does correcting a surface help an ink reader?
 

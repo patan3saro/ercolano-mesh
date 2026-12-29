@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="905" viewBox="0 0 930 905" font-family="Arial, Liberation Sans, sans-serif">
+<title>How closely did each trace follow the reference?</title><desc>Each bar covers all test positions. Missing depths count as misses. On extreme folds Ercolano gave more matches and more large errors than either VC3D setting.</desc>
+<rect x="0.000" y="0" width="930.000" height="905" fill="#fff"/>
+<text x="26" y="34" text-anchor="start" font-size="17" font-weight="700" fill="#03695d">ERCOLANO 1.16     /     PHerc. 306B and 1447</text>
+<text x="904" y="34" text-anchor="end" font-size="17" font-weight="400" fill="#41596b">10 guides    ·    5 placements per site</text>
+<text x="26" y="80" text-anchor="start" font-size="34" font-weight="700" fill="#102f44">How closely did each trace follow the reference?</text>
+<text x="26" y="115" text-anchor="start" font-size="20" font-weight="400" fill="#41596b">Bars split all checks by absolute depth error in voxels. Each site has equal weight.</text>
+<rect x="26.000" y="141" width="19.000" height="19" fill="#007a69"/>
+<text x="54" y="157" text-anchor="start" font-size="19" font-weight="700" fill="#102f44">Within 5</text>
+<rect x="215.000" y="141" width="19.000" height="19" fill="#83c6c3"/>
+<text x="243" y="157" text-anchor="start" font-size="19" font-weight="700" fill="#102f44">Over 5 to 10</text>
+<rect x="403.000" y="141" width="19.000" height="19" fill="#c95a27"/>
+<text x="431" y="157" text-anchor="start" font-size="19" font-weight="700" fill="#102f44">Over 10</text>
+<rect x="610.000" y="141" width="19.000" height="19" fill="#cfd9df"/>
+<text x="638" y="157" text-anchor="start" font-size="19" font-weight="700" fill="#102f44">No unique depth</text>
+<rect x="26.000" y="181" width="878.000" height="40" fill="#eaf0f3"/>
+<text x="37" y="208" text-anchor="start" font-size="22" font-weight="700" fill="#102f44">All 16 sites</text>
+<text x="252" y="208" text-anchor="start" font-size="17" font-weight="400" fill="#41596b">1,080 checks per method</text>
+<text x="680" y="207" text-anchor="end" font-size="17" font-weight="700" fill="#102f44">Within 5</text>
+<text x="783" y="207" text-anchor="end" font-size="17" font-weight="700" fill="#102f44">Over 10</text>
+<text x="894" y="207" text-anchor="end" font-size="17" font-weight="700" fill="#102f44">No depth*</text>
+<text x="37" y="250" text-anchor="start" font-size="19" font-weight="400" fill="#102f44">Initial trace</text>
+<rect x="209.000" y="233" width="186.192" height="21" fill="#007a69"/>
+<rect x="395.192" y="233" width="59.801" height="21" fill="#83c6c3"/>
+<rect x="454.993" y="233" width="107.507" height="21" fill="#c95a27"/>
+<rect x="562.500" y="233" width="10.500" height="21" fill="#cfd9df"/>
+<text x="680" y="250" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">51.15%</text>
+<text x="783" y="250" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">29.53%</text>
+<text x="894" y="250" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">2.88%</text>
+<text x="37" y="287" text-anchor="start" font-size="19" font-weight="400" fill="#102f44">VC3D separate</text>
+<rect x="209.000" y="270" width="203.561" height="21" fill="#007a69"/>
+<rect x="412.561" y="270" width="33.165" height="21" fill="#83c6c3"/>
+<rect x="445.726" y="270" width="54.147" height="21" fill="#c95a27"/>
+<rect x="499.874" y="270" width="73.126" height="21" fill="#cfd9df"/>
+<text x="680" y="287" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">55.92%</text>
+<text x="783" y="287" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">14.88%</text>
+<text x="894" y="287" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">20.09%</text>
+<text x="37" y="324" text-anchor="start" font-size="19" font-weight="400" fill="#102f44">VC3D grouped</text>
+<rect x="209.000" y="307" width="200.175" height="21" fill="#007a69"/>
+<rect x="409.175" y="307" width="33.310" height="21" fill="#83c6c3"/>
+<rect x="442.486" y="307" width="49.865" height="21" fill="#c95a27"/>
+<rect x="492.350" y="307" width="80.650" height="21" fill="#cfd9df"/>
+<text x="680" y="324" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">54.99%</text>
+<text x="783" y="324" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">13.70%</text>
+<text x="894" y="324" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">22.16%</text>
+<text x="37" y="361" text-anchor="start" font-size="19" font-weight="700" fill="#102f44">Ercolano</text>
+<rect x="209.000" y="344" width="223.905" height="21" fill="#007a69"/>
+<rect x="432.905" y="344" width="59.497" height="21" fill="#83c6c3"/>
+<rect x="492.403" y="344" width="70.097" height="21" fill="#c95a27"/>
+<rect x="562.500" y="344" width="10.500" height="21" fill="#cfd9df"/>
+<text x="680" y="361" text-anchor="end" font-size="19" font-weight="700" fill="#102f44">61.51%</text>
+<text x="783" y="361" text-anchor="end" font-size="19" font-weight="700" fill="#102f44">19.26%</text>
+<text x="894" y="361" text-anchor="end" font-size="19" font-weight="700" fill="#102f44">2.88%</text>
+<rect x="26.000" y="391" width="878.000" height="40" fill="#eaf0f3"/>
+<text x="37" y="418" text-anchor="start" font-size="22" font-weight="700" fill="#102f44">Moderate bends</text>
+<text x="252" y="418" text-anchor="start" font-size="17" font-weight="400" fill="#41596b">525 checks per method</text>
+<text x="680" y="417" text-anchor="end" font-size="17" font-weight="700" fill="#102f44">Within 5</text>
+<text x="783" y="417" text-anchor="end" font-size="17" font-weight="700" fill="#102f44">Over 10</text>
+<text x="894" y="417" text-anchor="end" font-size="17" font-weight="700" fill="#102f44">No depth*</text>
+<text x="37" y="460" text-anchor="start" font-size="19" font-weight="400" fill="#102f44">Initial trace</text>
+<rect x="209.000" y="443" width="263.757" height="21" fill="#007a69"/>
+<rect x="472.757" y="443" width="42.480" height="21" fill="#83c6c3"/>
+<rect x="515.237" y="443" width="57.763" height="21" fill="#c95a27"/>
+<text x="680" y="460" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">72.46%</text>
+<text x="783" y="460" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">15.87%</text>
+<text x="894" y="460" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">0.00%</text>
+<text x="37" y="497" text-anchor="start" font-size="19" font-weight="400" fill="#102f44">VC3D separate</text>
+<rect x="209.000" y="480" width="310.969" height="21" fill="#007a69"/>
+<rect x="519.969" y="480" width="22.437" height="21" fill="#83c6c3"/>
+<rect x="542.406" y="480" width="21.805" height="21" fill="#c95a27"/>
+<rect x="564.211" y="480" width="8.789" height="21" fill="#cfd9df"/>
+<text x="680" y="497" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">85.43%</text>
+<text x="783" y="497" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">5.99%</text>
+<text x="894" y="497" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">2.41%</text>
+<text x="37" y="534" text-anchor="start" font-size="19" font-weight="400" fill="#102f44">VC3D grouped</text>
+<rect x="209.000" y="517" width="316.885" height="21" fill="#007a69"/>
+<rect x="525.885" y="517" width="17.237" height="21" fill="#83c6c3"/>
+<rect x="543.122" y="517" width="15.955" height="21" fill="#c95a27"/>
+<rect x="559.076" y="517" width="13.924" height="21" fill="#cfd9df"/>
+<text x="680" y="534" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">87.06%</text>
+<text x="783" y="534" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">4.38%</text>
+<text x="894" y="534" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">3.83%</text>
+<text x="37" y="571" text-anchor="start" font-size="19" font-weight="700" fill="#102f44">Ercolano</text>
+<rect x="209.000" y="554" width="323.309" height="21" fill="#007a69"/>
+<rect x="532.309" y="554" width="27.337" height="21" fill="#83c6c3"/>
+<rect x="559.645" y="554" width="13.355" height="21" fill="#c95a27"/>
+<text x="680" y="571" text-anchor="end" font-size="19" font-weight="700" fill="#102f44">88.82%</text>
+<text x="783" y="571" text-anchor="end" font-size="19" font-weight="700" fill="#102f44">3.67%</text>
+<text x="894" y="571" text-anchor="end" font-size="19" font-weight="700" fill="#102f44">0.00%</text>
+<rect x="26.000" y="601" width="878.000" height="40" fill="#eaf0f3"/>
+<text x="37" y="628" text-anchor="start" font-size="22" font-weight="700" fill="#102f44">Extreme folds</text>
+<text x="252" y="628" text-anchor="start" font-size="17" font-weight="400" fill="#41596b">555 checks per method</text>
+<text x="680" y="627" text-anchor="end" font-size="17" font-weight="700" fill="#102f44">Within 5</text>
+<text x="783" y="627" text-anchor="end" font-size="17" font-weight="700" fill="#102f44">Over 10</text>
+<text x="894" y="627" text-anchor="end" font-size="17" font-weight="700" fill="#102f44">No depth*</text>
+<text x="37" y="670" text-anchor="start" font-size="19" font-weight="400" fill="#102f44">Initial trace</text>
+<rect x="209.000" y="653" width="108.627" height="21" fill="#007a69"/>
+<rect x="317.627" y="653" width="77.122" height="21" fill="#83c6c3"/>
+<rect x="394.750" y="653" width="157.250" height="21" fill="#c95a27"/>
+<rect x="552.000" y="653" width="21.000" height="21" fill="#cfd9df"/>
+<text x="680" y="670" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">29.84%</text>
+<text x="783" y="670" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">43.20%</text>
+<text x="894" y="670" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">5.77%</text>
+<text x="37" y="707" text-anchor="start" font-size="19" font-weight="400" fill="#102f44">VC3D separate</text>
+<rect x="209.000" y="690" width="96.153" height="21" fill="#007a69"/>
+<rect x="305.153" y="690" width="43.893" height="21" fill="#83c6c3"/>
+<rect x="349.046" y="690" width="86.490" height="21" fill="#c95a27"/>
+<rect x="435.536" y="690" width="137.464" height="21" fill="#cfd9df"/>
+<text x="680" y="707" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">26.42%</text>
+<text x="783" y="707" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">23.76%</text>
+<text x="894" y="707" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">37.76%</text>
+<text x="37" y="744" text-anchor="start" font-size="19" font-weight="400" fill="#102f44">VC3D grouped</text>
+<rect x="209.000" y="727" width="83.466" height="21" fill="#007a69"/>
+<rect x="292.466" y="727" width="49.383" height="21" fill="#83c6c3"/>
+<rect x="341.849" y="727" width="83.775" height="21" fill="#c95a27"/>
+<rect x="425.624" y="727" width="147.376" height="21" fill="#cfd9df"/>
+<text x="680" y="744" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">22.93%</text>
+<text x="783" y="744" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">23.02%</text>
+<text x="894" y="744" text-anchor="end" font-size="19" font-weight="400" fill="#102f44">40.49%</text>
+<text x="37" y="781" text-anchor="start" font-size="19" font-weight="700" fill="#102f44">Ercolano</text>
+<rect x="209.000" y="764" width="124.502" height="21" fill="#007a69"/>
+<rect x="333.502" y="764" width="91.658" height="21" fill="#83c6c3"/>
+<rect x="425.160" y="764" width="126.840" height="21" fill="#c95a27"/>
+<rect x="552.000" y="764" width="21.000" height="21" fill="#cfd9df"/>
+<text x="680" y="781" text-anchor="end" font-size="19" font-weight="700" fill="#102f44">34.20%</text>
+<text x="783" y="781" text-anchor="end" font-size="19" font-weight="700" fill="#102f44">34.85%</text>
+<text x="894" y="781" text-anchor="end" font-size="19" font-weight="700" fill="#102f44">5.77%</text>
+<rect x="26.000" y="815" width="878.000" height="1" fill="#bed0da"/>
+<text x="26" y="846" text-anchor="start" font-size="18" font-weight="400" fill="#41596b">* Missing or ambiguous depths count as misses. A large error requires a measured depth.</text>
+<text x="26" y="876" text-anchor="start" font-size="18" font-weight="400" fill="#41596b">Checks recur across placements. The 16 sites share two scans. Guide points are excluded.</text>
+</svg>

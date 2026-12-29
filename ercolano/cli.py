@@ -43,7 +43,7 @@ def frame_at(mesh, filename=None):
     return c, V
 
 
-def edit(source, guide_file, output, shape, frame=None, mode='spline'):
+def edit(source, guide_file, output, shape, frame=None, mode='spline', *, local_loo=False):
     """Read an existing segment and write one new proposal. Never modify the source."""
     src, dst = Path(source), Path(output)
     require(mode in ('spline', 'guarded'), 'Unknown correction mode')
@@ -59,7 +59,7 @@ def edit(source, guide_file, output, shape, frame=None, mode='spline'):
     for z in [p, guides]:
         require(np.all((z >= 0) & (z <= size - 1)), 'Coordinates outside volume')
     c, V = frame_at(p, frame)
-    v, report = correct((p-c) @ V, (guides-c) @ V, force_spline=(mode == 'spline'))
+    v, report = correct((p-c) @ V, (guides-c) @ V, force_spline=(mode == 'spline'), local_loo=local_loo)
     proposed = v @ V.T + c
     pin = report['seed_vertex']
     proposed.reshape(-1, 3)[pin] = p.reshape(-1, 3)[pin]
@@ -98,8 +98,11 @@ def main():
     parser.add_argument('--frame', type=Path, help='JSON containing center_zyx and V')
     parser.add_argument('--shape', type=int, nargs=3, required=True, metavar=('Z', 'Y', 'X'))
     parser.add_argument('--mode', choices=['spline','guarded'], default='spline')
+    parser.add_argument('--local-loo', action='store_true',
+                        help='Evaluate withheld guides only on their supporting vertices (spline mode)')
     args = parser.parse_args()
     try:
-        print(json.dumps(edit(args.source, args.points, args.output, args.shape, args.frame, args.mode), indent=2))
+        print(json.dumps(edit(args.source, args.points, args.output, args.shape, args.frame, args.mode,
+                              local_loo=args.local_loo), indent=2))
     except (ValueError, KeyError, TypeError, OSError, AttributeError, np.linalg.LinAlgError) as error:
         parser.error(str(error))

@@ -55,17 +55,21 @@ def _residual_spline(x, residual, vertices, pin):
     require(np.linalg.matrix_rank(x - x.mean(0)) == 2, 'Collinear guide positions')
     rbf = RBFInterpolator(x, residual, kernel='thin_plate_spline', smoothing=1.)
     shift = np.clip(rbf(vertices), min(0., residual.min()), max(0., residual.max()))
-    shift[pin] = 0.
+    if pin is not None:
+        shift[pin] = 0.
     require(np.isfinite(shift).all(), 'Ill-conditioned fit')
     return shift
 
 
-def correct(nodes, targets, *, force_spline=False):
+def correct(nodes, targets, *, force_spline=False, local_loo=False):
     """Predict an interior surface from targets in (depth, row, column) voxel units.
 
     The seed is at the origin. Every guide must map to a unique supported surface
     location. Only supplied guides enter the leave-one-out decision.
+    In forced spline mode, local_loo evaluates each withheld-guide fit only
+    at vertices used to sample that guide. The full fit is unchanged.
     """
+    require(not local_loo or force_spline, 'Use local_loo only in spline mode')
     nodes = grid(nodes)
     p = np.asarray(targets, dtype=float)
     require(p.ndim == 2 and p.shape[1] == 3 and 4 <= len(p) <= 50 and np.isfinite(p).all(),
@@ -83,8 +87,18 @@ def correct(nodes, targets, *, force_spline=False):
     held_errors = []
     for i in range(len(xy)):
         keep = np.arange(len(xy)) != i
-        shift = _residual_spline(xy[keep], residual[keep], z[:, 1:], pin)
-        held_errors.append(float(abs((a[i:i+1] @ shift)[0] - residual[i])))
+        row = a[i:i+1]
+        if local_loo:
+            # At most 4 raster corners x 3 vertices. Pin the seed in local indices.
+            ids = row.indices
+            hit = np.flatnonzero(ids == pin)
+            values = _residual_spline(xy[keep], residual[keep], z[ids, 1:],
+                                      int(hit[0]) if hit.size else None)
+            shift = np.zeros(len(z))
+            shift[ids] = values
+        else:
+            shift = _residual_spline(xy[keep], residual[keep], z[:, 1:], pin)
+        held_errors.append(float(abs((row @ shift)[0] - residual[i])))
     before = float(np.mean(abs(residual)))
     after = float(np.mean(held_errors))
     # Fixed before evaluating the 1.16 panel. This tests predictability, not sheet identity.
@@ -100,4 +114,6 @@ def correct(nodes, targets, *, force_spline=False):
                   decision='propose' if apply else 'retain', input_mae=before, withheld_guide_mae=after,
                   residuals_vox=residual.tolist(), withheld_errors_vox=held_errors,
                   candidate_max_shift=float(abs(full).max()), review_required=True, accepted=False)
+    if local_loo:
+        report['local_loo'] = True
     return result, report
