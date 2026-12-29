@@ -1,4 +1,43 @@
-# Ercolano 1.16
+# Ercolano 1.41
+
+Ercolano provides two tools for working with traced papyrus sheets. **Local correction** adjusts a surface between guide points in a CT volume. **Flattening** gives a traced patch new planar coordinates for rendering while keeping every selected 3D vertex fixed. The two steps can run separately. We evaluated them separately.
+
+[Use the flattening tool](uv_study/README.md) · [Check the CPU measurements](uv_study/flatboi/timing/CPU.md) · [Correct a surface](USAGE.md) · [Sources and credit](NOTICE.md)
+
+## A faster CPU option for flattening
+
+On three PHerc. 800 patches we measured **0.184 s** per patch with Ercolano quick and **0.371 s** with the Flatboi optimiser from Volume Cartographer (VC3D) using its optional early stop. These are medians on one logical CPU. Quick took less time in all 24 paired measurements. The median time saving within pairs was **46.6%**. We chose the quick setting after pilot tests on these same patches.
+
+![Wall times on the three PHerc. 800 patches. The default Flatboi solver, early stopping, Ercolano and the quick option all use the same physical geometry.](uv_study/cpu.png)
+
+We repeated the two faster settings on 15 windows from five other scrolls. Quick took less time in **58 of 60 pairs**, with a median paired saving of **49.2%**. Its mean absolute edge and area errors were lower on all 15 windows than those of early-stopped Flatboi. The measurements cover in-memory optimisation on one machine. Different solvers target different distortions. With early stopping, Flatboi was faster than standard Ercolano in all 24 pairs on PHerc. 800.
+
+[Raw times](uv_study/flatboi/timing/evidence/runs.csv) · [Five-scroll follow-up](uv_study/flatboi/timing/evidence_other/runs.csv) · [Geometry at each speed](uv_study/flatboi/timing/evidence/quality.csv)
+
+## How well does the flat map preserve distances?
+
+We used existing surfaces from [Brilliant Nodes’ sheetstack 1.1.0 atlas](https://github.com/brilliantnodes/sheetstack/tree/21cdd8805185e2514e8ad210c516f2053bbf80e3). We selected one dense window on each of its 82 PHerc. 800 charts. We compared the same 3D triangles with the Flatboi optimiser at its command-line defaults and with libigl ARAP. Across 884,644 within-window edges, we computed the mean absolute relative error separately for each window and gave every window equal weight.
+
+![Mean length and area errors for the 82 windows, including chart 038 where standard Ercolano trails Flatboi.](uv_study/atlas.png)
+
+Standard Ercolano reduced mean edge error from **0.268% to 0.227%** against Flatboi, a **15.4% relative reduction**. Mean local area error fell from **0.433% to 0.291%**. Both errors were lower than with either comparator in 81 of 82 windows. Window 038 lost accuracy after a boundary repair. Quick had lower means than both comparators on 82 of 82 windows, with most of its length advantage on the diagonals.
+
+**Where Flatboi did better.** It had a lower 95th percentile of length errors than standard Ercolano in 67 of 82 windows and lower symmetric Dirichlet energy in 79. Five edges exceeded 10% error with Flatboi, six with quick and zero with standard Ercolano. These results concern the flattening stage. We make no claim of newly segmented area, verified sheet identity or improved reading from this experiment.
+
+**Check on different scrolls.** We fixed the standard method after testing 27 windows on nine scrolls. In 15 windows on five other scrolls, mean edge error fell from 0.412% to 0.353% against Flatboi on the primary split. Reversing the diagonal preserved the advantage in all 15. The [full study](uv_study/README.md) includes both diagonals, other metrics, the unrefined method and instructions to render the same CT section locally.
+
+## Run on your own patch
+
+Use Python 3.12. The input is a tifxyz directory. The numbers specify the first row, first column, height and width in grid cells. Adjust them for your mesh.
+
+```sh
+python -m pip install ".[flatten]"
+python -m ercolano.unwrap my_segment new_output --window 0 0 80 80 --quick
+```
+
+Omit `--quick` for standard mode. The output contains an OBJ with texture coordinates, the metric map with its original vertex indices and a quality report. We keep the largest component joined along cell edges. Inspect the retained cells, gaps and worst distortions before rendering. To verify the saved comparisons offline with the Python standard library, run `python uv_study/verify.py`.
+
+## Local correction of a traced surface
 
 Ercolano corrects local drift in a traced papyrus surface. It applies when an operator can still follow the same sheet in adjacent CT slices, particularly along a moderate bend.
 
@@ -14,7 +53,7 @@ Retaining more measurable positions helps explain the difference. On extreme fol
 
 [See all 16 sites](depth_sites.svg). Run `python plot_depth.py` to check the plotted rates and rebuild both figures from the saved counts. The [evaluation protocol](EVALUATION.md) describes the reference surfaces and the limitations of these tests.
 
-## Software example and result verification
+## Reproduce the 1.16 correction tables
 
 Extract the ZIP and open the folder containing `run.py`. Use Python 3.12 with `venv` and `pip`. The first full run downloads packages into a local environment. It requires neither a GPU nor the original scans.
 
@@ -44,7 +83,7 @@ Each site contributed equally after averaging five trials. At five voxels, the a
 
 At the eight extreme folds, Ercolano returned a measurable depth more often than either VC3D setting, but also made more errors over ten voxels. A trace can switch to another sheet at a tight fold. The measurements assess geometry. We did not measure editing time or the number of letters read.
 
-## Optional CPU optimization
+## CPU acceleration for guide checks
 
 We can now check each withheld guide using only the vertices that contribute to its interpolated depth. On synthetic 65 × 65 meshes with 30 guides, median correction time fell from 120.19 to 45.22 ms on one logical CPU. All 140 paired tests across seven configurations produced identical vertex arrays. On 7 × 7 meshes, the new path was faster in only 10 of 20 pairs. See the [benchmark, raw timings and limitations](CPU.md) before enabling `--local-loo` in spline mode.
 
@@ -66,4 +105,4 @@ See the [case study and limitations](READING.md) and [all 18 paired comparisons]
 - [Pinned example dependencies](requirements-review.txt)
 - [BSD 3-Clause license](LICENSE) and [data and software credits](NOTICE.md)
 
-Dr. Rosario Patanè. AI tools assisted with software development, experiments, analysis and drafting.
+Dr. Rosario Patanè, independent researcher. AI tools assisted with software development, experiments, analysis and drafting.

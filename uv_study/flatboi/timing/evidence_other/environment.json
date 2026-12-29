@@ -1,0 +1,65 @@
+{
+  "affinity": [
+    8
+  ],
+  "env": {
+    "NUMEXPR_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PASTIX_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "AMD EPYC 9V74 80-Core Processor",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "shapely": "2.2.0",
+  "threadpoolctl": "3.6.0",
+  "threads": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "sha256": {
+    "flatten.py": "3968f85225a7c2fd41a7a98e8d0798af492353f4d02aeb8642cbfb607b6ac2aa",
+    "charts.py": "e2f3a424388d1fcc545ee0e8f4e2e2547fddb55cc467606ed0d7a44f876cfd1d",
+    "tifxyz.py": "cb18d8b0f6f9850412c94014793d258c35679fe3944963686a61eca26eedbed3",
+    "PHerc0125_007.npz": "3e1fd699ed836ea5a4c2414195e621c72a62ccbfc7d2f1aa86ab6456e1404f52",
+    "PHerc0125_010.npz": "62fe5ca1015301743364594dcfd2b195fabc766f19cb2697a7bc2746a150218b",
+    "PHerc0125_014.npz": "1eb01c59510913a3cd1dadda89ff849052307ab47ea0554d4ee42f36c9517ac6",
+    "PHerc0191_001.npz": "6be4106f937114ef78be133e27348c15006826d894c75baef0af96991f4b0d67",
+    "PHerc0191_002.npz": "0e7ce8abfe90d6bef57432e00a3c794f460467142d0671f35c4b766f0050dcf4",
+    "PHerc0191_003.npz": "ca0226023fed80e68343eb2fc2d9e7531d3173ac940c015d404204a8ffef4c4a",
+    "PHerc0211_001.npz": "3f6024fce17390a1146afcbbe9aab70ed7c0dfecbfa20130e897e0807c8f81f7",
+    "PHerc0211_002.npz": "1467ce552c79b8675400e8c5286264f3939bedf861bade066aeb96186b54356b",
+    "PHerc0211_008.npz": "0de5439303f991b2412c6587f52bd94d08d317d171610bdfb3704e1807e2625c",
+    "PHerc0257_001.npz": "6ae9ea51e286b9c37e1aee0a09d820e4757260a43fd4fd54051337f18d6c3987",
+    "PHerc0257_002.npz": "b95fc9675f2d65bfdb320eb5bb4456643b35cad7c107b6ca804f4a3456c2f66f",
+    "PHerc0257_003.npz": "42697d3c21c0d6845d04a74bb23928ce364c20cf31499f646ae50a8c7e6a8780",
+    "PHerc0332_003.npz": "4136a3c5620d5d954d15e4dc655060fc352883a09ae769ad895a893d89c81520",
+    "PHerc0332_005.npz": "53ba3cc7cebe009ec0f86d960fe427bc94a48798c3211234f2cad77cd4eb8b93",
+    "PHerc0332_006.npz": "1aaf9e294d54f788691656230a0a8d03805fa7b8f7791319acf8df47e3671c02",
+    "benchmark_timed.cpp": "4b3afc14a88c4bc532a93ef351066bffb6603c6514116bac0d27f3d4bf12261d",
+    "flat_timed": "c4438d9a4d379f4d75f98cb6efc36300b66e900a29e8c488e0e4dfbf0b462272",
+    "benchmark_tolerance.cpp": "c63eb34d3049affa233189043f356aca4f6f80ac87746e291811ec6def928414",
+    "flat_tolerance": "c5c838c47c01d6f511f4d9dbfcdf20a511120c8cff84f56232ea1cca7e7def74",
+    "other_cpu.py": "3190a2692ebb79ab881bafa597f193fae0b7338757c778456645b6159ed5d43c"
+  }
+}

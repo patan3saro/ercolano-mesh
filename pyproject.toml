@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ercolano-mesh"
-version = "1.16.0"
-description = "Reviewable interior corrections for a local tifxyz mesh"
+version = "1.41.0"
+description = "Local surface correction and low-distortion mapping for tifxyz papyrus meshes"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "scipy>=1.11", "Pillow>=10"]
 readme = "README.md"
@@ -14,10 +14,12 @@ authors = [{name = "Rosario Patanè"}]
 
 [project.optional-dependencies]
 review = ["matplotlib>=3.8"]
+flatten = ["shapely>=2.0"]
 
 [project.scripts]
 ercolano = "ercolano.cli:main"
 ercolano-sections = "ercolano.sections:main"
+ercolano-unwrap = "ercolano.unwrap:main"
 
 [tool.setuptools]
 packages = ["ercolano"]

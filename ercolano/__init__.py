@@ -1,2 +1,2 @@
-"""Interior depth correction and risk screening for a local papyrus mesh."""
-__version__ = "1.16.0"
+"""Interior depth correction and planar mapping for a local papyrus mesh."""
+__version__ = "1.41.0"

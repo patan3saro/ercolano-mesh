@@ -1,0 +1,53 @@
+{
+  "affinity": [
+    8
+  ],
+  "env": {
+    "NUMEXPR_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PASTIX_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "AMD EPYC 9V74 80-Core Processor",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "shapely": "2.2.0",
+  "threadpoolctl": "3.6.0",
+  "threads": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "sha256": {
+    "flatten.py": "3968f85225a7c2fd41a7a98e8d0798af492353f4d02aeb8642cbfb607b6ac2aa",
+    "charts.py": "e2f3a424388d1fcc545ee0e8f4e2e2547fddb55cc467606ed0d7a44f876cfd1d",
+    "tifxyz.py": "cb18d8b0f6f9850412c94014793d258c35679fe3944963686a61eca26eedbed3",
+    "PHerc0800_013.npz": "dfc67fdd73cdd6190c3fd3ba80c529d62cd9341f759dbf1e5e808f74f0c198eb",
+    "PHerc0800_014.npz": "e8eb034a39018cf38a124fa45fcffd1e328316a2027ea5a0183dadbf6f6325af",
+    "PHerc0800_015.npz": "2b55d41de809dd0fb5ec83f28086328d7cb19a442cda2191a223ec57c4a9fc0f",
+    "benchmark_timed.cpp": "4b3afc14a88c4bc532a93ef351066bffb6603c6514116bac0d27f3d4bf12261d",
+    "flat_timed": "c4438d9a4d379f4d75f98cb6efc36300b66e900a29e8c488e0e4dfbf0b462272",
+    "benchmark_tolerance.cpp": "c63eb34d3049affa233189043f356aca4f6f80ac87746e291811ec6def928414",
+    "flat_tolerance": "c5c838c47c01d6f511f4d9dbfcdf20a511120c8cff84f56232ea1cca7e7def74",
+    "bench_cpu.py": "8597ba35d56c574f956f69369354f10e6eead3fb84a010eda8587d3eb3c77476"
+  }
+}

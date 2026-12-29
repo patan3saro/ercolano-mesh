@@ -27,3 +27,19 @@ We thank the Vesuvius Challenge and ESRF teams for the scans, the EduceLab and S
 We thank Liam Warner and Nicola Bodill for [PHerc. 0306B: First Letters](https://github.com/SirProdigle/pherc0306b-first-letters/tree/7e40c10c231b8ebe4c9ce6dbc92e4f931bee1ab3). We used their published tracing, surface inputs and tracking results. We sampled the 46 guides from the winding in their [carrier data](https://github.com/SirProdigle/pherc0306b-first-letters/tree/7e40c10c231b8ebe4c9ce6dbc92e4f931bee1ab3/submission/code/surface/inputs) and adapted their surface-processing code in the separate research workflow. Their [code](https://github.com/SirProdigle/pherc0306b-first-letters/blob/7e40c10c231b8ebe4c9ce6dbc92e4f931bee1ab3/LICENSE) is under MIT. Their [data and images](https://github.com/SirProdigle/pherc0306b-first-letters/blob/7e40c10c231b8ebe4c9ce6dbc92e4f931bee1ab3/LICENSE-DATA) are under CC BY-NC 4.0.
 
 We thank Domenico Russo for the readers. The checkpoints for [V3](https://huggingface.co/domenicor046/reader-v3) and [V4](https://github.com/DomRusso2/reader-v4/blob/ca389f910ca9f5ffea19a37bc12770c9499562b3/README.md#L7) are listed under MIT. The [V5 release](https://github.com/DomRusso2/reader-v5/blob/6b9b3d21120c688786dc6e27746963b84d508aae/README.md#L122-L129) distinguishes MIT code from CC BY-NC 4.0 weights. We report aggregate measurements in the [reading study](READING.md). The external code, adapted research scripts, weights and input arrays are outside this distribution.
+
+## Flattening study in version 1.41
+
+We thank Brilliant Nodes for [sheetstack 1.1.0 and the released page meshes](https://github.com/brilliantnodes/sheetstack/tree/21cdd8805185e2514e8ad210c516f2053bbf80e3), the Vesuvius Challenge, EduceLab, ESRF and the contributors of the underlying maps and segmentations. We use the author-supplied certainty mask, select connected windows and compute new planar coordinates. The original pages, CT, masks and derived surface renders remain separate from this software. The data source states [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See the [source manifest and study](uv_study/README.md) for scope and credits. The license of this software confers no additional rights in the source materials.
+
+We thank the Volume Cartographer team for [Flatboi](https://github.com/ScrollPrize/villa/blob/c85d0ea363110571e49e7ea64eb80c5d918ec9db/volume-cartographer/libs/flatboi/flatboi.cpp) and Alec Jacobson, Daniele Panozzo and the [libigl contributors](https://libigl.github.io/). The separate offline comparison uses libigl and the external GPLv3 Volume Cartographer implementation. Our optional scripts build an external test executable locally. No third-party solver source, executable, library or model weights are distributed here. Shapely, GEOS, libigl, Eigen, PaStiX, SCOTCH and their dependencies retain their respective terms.
+
+### Methodological precedents
+
+* Brown and Seales, [Image Restoration of Arbitrarily Warped Documents](https://doi.org/10.1109/TPAMI.2004.87), 2004. Document flattening using mechanical models.
+* L. Liu et al., [A Local/Global Approach to Mesh Parameterization](https://doi.org/10.1111/j.1467-8659.2008.01290.x), 2008. Local and global updates for planar mapping.
+* T. Liu et al., [Fast Simulation of Mass-Spring Systems](https://doi.org/10.1145/2508363.2508406), 2013. Auxiliary spring directions and a reusable global solve.
+* Rabinovich et al., [Scalable Locally Injective Mappings](https://doi.org/10.1145/2983621), 2017. SLIM and distortion energies.
+* Preiner et al., [Elastic Flattening of Painted Pottery Surfaces](https://doi.org/10.2312/gch.20181355), 2018. Surface flattening with edge-length constraints.
+
+We implemented the grid treatment, robust refinement, contact checks and export for this tool. Spring models, local and global solvers, robust estimation and mesh parameterisation all have substantial prior art.

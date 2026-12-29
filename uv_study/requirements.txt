@@ -1,0 +1,4 @@
+-r ../requirements-review.txt
+shapely==2.2.0
+libigl==2.6.3
+threadpoolctl==3.6.0
