@@ -1,8 +1,15 @@
-# Ercolano 1.41
+# Ercolano 1.46
 
-Ercolano provides two tools for working with traced papyrus sheets. **Local correction** adjusts a surface between guide points in a CT volume. **Flattening** gives a traced patch new planar coordinates for rendering while keeping every selected 3D vertex fixed. The two steps can run separately. We evaluated them separately.
+Ercolano provides tools for working with traced papyrus sheets. **Local correction** adjusts a surface between guide points in a CT volume. **Flattening** gives a traced patch new planar coordinates for rendering while keeping every selected 3D vertex fixed. The two steps can run separately. We evaluated them separately.
 
 [Use the flattening tool](uv_study/README.md) · [Check the CPU measurements](uv_study/flatboi/timing/CPU.md) · [Correct a surface](USAGE.md) · [Sources and credit](NOTICE.md)
+
+## Repair a short interruption
+
+- **Two known endpoints in a CT section.** [Trace a candidate path](TRACING.md) and check it against the surrounding slices. The optional native backend took 237 ms versus 551 ms for our full implementation on a batch of 95 PHerc. 800 windows, with matching single-precision coordinates on that machine.
+- **A square gap in a depth grid.** [Estimate the missing depths](GAPS.md) using four methods weighted by how well they predict a surrounding ring. On 509 masked 7 × 7 windows the mean error fell from 1.89 native voxels for the average of two linear estimates to 1.46. A fixed squared-Laplacian fit reached 1.50.
+
+Both tools run on a CPU. They assume the anchors belong to one sheet. Check for switches before editing a surface. The two studies measure different tasks.
 
 ## A faster CPU option for flattening
 
