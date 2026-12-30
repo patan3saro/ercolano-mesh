@@ -1,8 +1,18 @@
-# Ercolano 1.46
+# Ercolano
 
 Ercolano provides tools for working with traced papyrus sheets. **Local correction** adjusts a surface between guide points in a CT volume. **Flattening** gives a traced patch new planar coordinates for rendering while keeping every selected 3D vertex fixed. The two steps can run separately. We evaluated them separately.
 
 [Use the flattening tool](uv_study/README.md) · [Check the CPU measurements](uv_study/flatboi/timing/CPU.md) · [Correct a surface](USAGE.md) · [Sources and credit](NOTICE.md)
+
+## How closely does a trace follow the CT edge?
+
+The [1.48 trace study](trace_study/README.md) includes a standalone CPU tracer for 128³ crops and a paired edge audit. The correction and flattening package remains at 1.46.
+
+On PHerc. 800, Ercolano A followed the shape of the dominant local edge more closely than TurnLinks in 63 of 72 eligible blocks over five consecutive samples. After removing a constant offset per trace, the median RMS error was 1.49 versus 1.86 native voxels over a projected 276.48 µm. **The result depends on the target.** A seeks falling edges. TurnLinks was closer to rising edges and bright peaks. Local agreement cannot establish that a trace stays on one sheet.
+
+![Synthetic cross-sections with known fronts, base and oriented Ercolano proposals](trace_study/figures/demo.png)
+
+The figure shows synthetic layers with known geometry. The [study](trace_study/README.md) includes the measured PHerc. 800 results and a script for plotting the same comparisons on local crops.
 
 ## Repair a short interruption
 

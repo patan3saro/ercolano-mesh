@@ -10,6 +10,12 @@ The measurements used the 2025 ESRF scans of PHerc. 306B (20250521133212), PHerc
 
 Credit for the reference meshes goes to the Vesuvius Challenge contributors, [Liam Warner and Nicola Bodill for PHerc. 306B](https://github.com/SirProdigle/pherc0306b-first-letters/blob/main/LICENSE-DATA), and [Youssef Nader and collaborators for PHerc. 1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces). The other three reference surfaces come from the Vesuvius Challenge public bucket. The released corrector itself takes a surface and points. It does not depend on these scan data or weights.
 
+### Local trace study
+
+The [illustration](trace_study/figures/demo.png) is generated entirely from synthetic waveforms and seeded noise. The study also reports aggregate measurements from PHerc. 800, scan 20250521135224, credited to G. Angelotti and all coauthors listed above, Vesuvius Challenge and EduceLab. See the [public AWS Open Data release](https://registry.opendata.aws/vesuvius-challenge-herculaneum-scrolls/) and the [data catalogue](https://scrollprize.org/data_browser/PHerc0800). Accessed 30 December 2026.
+
+For the paired measurements we used [marttibot's TurnLinks](https://github.com/marttibot/turnlinks) at [data revision 816398c](https://github.com/marttibot/turnlinks-data/tree/816398cfa462bd7048add90a3d8d3182e4b863a2), including its upstream M7 prediction and auxiliary [Sheetwalk](https://github.com/musicowololo-source/sheetwalk) contribution. The original geometry remains with its authors, subject to the applicable data terms.
+
 ## Prior work and dependencies
 
 [VC3D](https://github.com/ScrollPrize/villa/tree/f7756c758c450880389ca0e48acc0d3a95b43099/volume-cartographer) supports [point corrections](https://github.com/ScrollPrize/villa/blob/f7756c758c450880389ca0e48acc0d3a95b43099/volume-cartographer/docs/grow_patch_point_corrections.md). Its [Manual Add implementation](https://github.com/ScrollPrize/villa/blob/f7756c758c450880389ca0e48acc0d3a95b43099/volume-cartographer/apps/VC3D/segmentation/tools/ManualAddTool.cpp) already uses splines for surface extension. The comparative experiments ran external VC3D command-line processes. No part of VC3D is shipped here. NumPy, [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html), Pillow and optional Matplotlib are separately installed under their own licenses.
