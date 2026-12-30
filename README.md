@@ -16,6 +16,12 @@ Amber marks candidates. At Z 10513 a candidate follows a visible boundary, but t
 
 A separate experiment starts from [Forrest’s Max-Unroll](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc0800/segments/max-unroll-20261230-RESERVED/README.txt). After excluding bridges and counting shared strip columns once, our triangle inventory covers 20,652.35 cm². Patches from Spiral Fitter and SheetStack contribute another **15.61 cm²** under the geometric checks, for **20,667.96 cm² of candidate geometry**. The two experiments overlap. The area of distinct, correctly traced recto remains unknown.
 
+[Changing the starting reconstruction](surface_join/README.md#what-changes-with-the-starting-reconstruction) changes the result. With SheetWalk first, Ercolano selects **1,000.90 cm²** of additional patches for inspection, bringing the gross inventory to **23,392.10 cm²**. With TurnLinks first, the additions are larger at **1,506.81 cm²**, and the total is smaller at **22,894.31 cm²**. Both starting inventories include low-confidence and estimated surfaces. The added patches come from existing reconstructions. The experiment measures how much passes the geometric checks.
+
+![Candidate area selected from each of 28 Max-Unroll strips for two starting reconstructions, by vertex grade.](surface_join/figures/order4.png)
+
+The peaks occur in strips 07 and 25 respectively. [Counts, resolution check and reproduction commands](surface_join/README.md#what-changes-with-the-starting-reconstruction) · [Per-chart areas](surface_join/evidence/order4.csv)
+
 ## How closely does a trace follow the CT edge?
 
 The [1.48 trace study](trace_study/README.md) includes a standalone CPU tracer for 128³ crops and a paired edge audit. The correction and flattening package remains at 1.46.

@@ -2,7 +2,7 @@
 
 Given a reference surface and a second tifxyz grid, which faces of the second grid can we inspect without counting the same space twice? Ercolano reserves the reference faces first. It writes separate triangle patches from the remaining candidates. Every exported vertex comes from a supplied chart. The tool leaves gaps open and preserves each input’s own coordinates.
 
-[Run on your files](#run-on-your-files) · [Real CT comparisons](#what-do-the-proposals-look-like) · [Whole-scroll inventory](#a-second-experiment-across-28-strips) · [Reproduce](#reproduce-the-measurements)
+[Run on your files](#run-on-your-files) · [Real CT comparisons](#what-do-the-proposals-look-like) · [Whole-scroll inventory](#a-second-experiment-across-28-strips) · [Winding comparison](#what-changes-with-the-starting-reconstruction) · [Reproduce](#reproduce-the-measurements)
 
 ## Run on your files
 
@@ -103,6 +103,31 @@ We used Paulo Camillo’s [Spiral Fitter grids](https://github.com/pscamillo/ves
 
 [Strip counts](evidence/strips.csv) · [Donor counts](evidence/donors.csv) · [Source credits and figure terms](../NOTICE.md#surface-comparisons)
 
+## What changes with the starting reconstruction?
+
+We repeated the comparison on **the same PHerc. 800 scan**. First we reserved a complete winding inventory. Then we offered the same 28 Max-Unroll strips, the other set of windings, the Spiral Fitter charts and finally the masked SheetStack pages. The totals answer two different questions. SheetWalk first gives the larger geometric inventory. TurnLinks first leaves room for more patches.
+
+| Fixed reference | Starting area | From Max-Unroll | From the other windings | From Spiral Fitter | From SheetStack | Added area | Gross area |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SheetWalk, 156 windings | 22,391.20 | 984.02 | 3.27 | 13.60 | 0.01 | **1,000.90** | **23,392.10** |
+| TurnLinks, 133 windings | 21,387.50 | 1,489.27 | 3.89 | 13.65 | 0.01 | **1,506.81** | **22,894.31** |
+
+Areas in cm², rounded after summation. The additions amount to 4.47% and 7.05% of the respective inputs. They consist of 88,303 and 101,644 separate four-connected components across the donor charts. No attempt was made to connect them into columns of text.
+
+![Candidates by Max-Unroll strip and grade. The largest areas occur in strip 07 with SheetWalk first and strip 25 with TurnLinks first.](figures/order4.png)
+
+**Where the difference occurs.** Strips 20–27 toward the core contribute 265.69 cm² with SheetWalk first and 531.96 cm² with TurnLinks first. Of all the strip area selected, 432.43 and 701.78 cm² respectively have four trusted vertices. The remainder includes a vertex classified as likely. The grades come from Max-Unroll. The two experiments can reuse the same faces. [Per-chart areas and counts](evidence/order4.csv)
+
+**Fragment size matters.** With SheetWalk first, 3,898 components of at least 1,000 faces account for 627.99 cm² of the addition. With TurnLinks first, 4,809 such components account for 1,102.05 cm². The largest single components are only 3.78 and 6.63 cm². Component sizes are measured within individual donor charts after selection.
+
+**Resolution check.** For the table above we halved the exclusion bin width to four voxels. This reduces unnecessary rejections at grid boundaries. With the original eight-voxel bins, the same six-voxel margin and the same nine-face minimum, additions were 855.73 cm² with SheetWalk first and 1,334.27 cm² with TurnLinks first. The resulting gross totals were 23,246.93 and 22,721.77 cm². These results measure the sensitivity to binning. The finer grid changes no input coordinates. [Eight-voxel plot](figures/order.png) · [Eight-voxel counts](evidence/order.csv)
+
+**What counts.** The starting inventory includes every complete face with finite, nonnegative coordinates, including estimates and low-confidence regions. We recomputed triangle areas from XYZ at 8.64 µm. This differs from using the authors’ grid areas. The choice has a large effect. If we require both the shape check and the higher support levels below on all four corners of the starting faces, only 6,475.80 cm² of SheetWalk and 6,376.76 cm² of TurnLinks pass. These thresholds have different meanings in the two sources. Neither is a calibrated probability.
+
+**How we select additions.** All donors must pass the shape, separation and component checks above with a six-voxel margin and at least nine faces per component. The strips use only complete faces with four trusted or likely vertices, skipping the repeated seam. We require SheetWalk confidence ≥80 or TurnLinks support 2 and trust ≥80 on every corner when those charts are donors. We use nominal spacings of 8, 18 and 20 voxels for Max-Unroll, SheetWalk and the remaining donors respectively. Within each source, we process chart folders in lexicographic order. The same five Spiral Fitter exclusions apply.
+
+**Interpretation.** Ercolano selects and exports patches from existing reconstructions. It cannot certify distinct papyrus area from box separation alone. In particular, different offsets of one sheet can pass the check, and a single chart may already contain folds or duplicates. The references share upstream information. None of these inventories can be added together. The [Vesuvius Challenge criteria](https://vesuviuschallenge.org/prizes) call for surface and section comparisons. The four examples above illustrate the separate SheetStack experiment. They do not validate the windings across the scroll or establish a reading.
+
 ## Reproduce the measurements
 
 We used Linux, Python 3.12, g++ 14, NumPy 2.3.5, SciPy 1.17.0, Pillow 13.0.0, Matplotlib 3.10.8 and tifffile 2026.12.12. Use the build command above. Install Matplotlib for figures and tifffile plus the zstd command-line utility for strips. Keep the inputs and results outside source control. The commands below assume a fresh `runs` directory and local copies of the cited public data obtained under their own terms.
@@ -125,3 +150,20 @@ python check.py runs/pages runs/whole
 ```
 
 The whole-scroll run writes row, column and missing corner for each boundary triangle, per-chart face masks and donor OBJ files. Missing corners are indexed 0 to 3 in row-major order. The per-strip CSV separates complete and shape-filtered faces. Reference faces with all four supported vertices can be rebuilt from the stated grade and seam rules. All area calculations use 8.64 µm per voxel. Small differences from other published totals can arise from support and triangle conventions.
+
+### Reproduce the winding comparison
+
+In addition to the data above, obtain [SheetWalk PHerc0800-windings.tar.xz](https://github.com/musicowololo-source/sheetwalk/releases/tag/scrolls-1.1.0) and both [TurnLinks PHerc0800_best_windings ZIP files](https://github.com/marttibot/turnlinks-data/tree/da6f886aaa4ba56e4c4ec6ac5deb34aa8e327deb). Check the three archives in `data` with the first command below, then extract them there. Keep the original subdirectories and confidence layers. Follow [upstream terms and credits](../NOTICE.md#surface-comparisons).
+
+```sh
+(cd data && sha256sum -c ../evidence/windings.sha256)
+sw=data/PHerc0800/windings
+tl=data/PHerc0800_best/windings
+python priority.py "$sw" data/strips runs/sw --bin-width 4
+python follow.py "$sw" data/strips runs/sw "$tl" data/spiral data/PHerc0800 runs/sw-more
+python priority.py "$tl" data/strips runs/tl --bin-width 4
+python follow.py "$tl" data/strips runs/tl "$sw" data/spiral data/PHerc0800 runs/tl-more
+python orders.py runs runs/comparison
+```
+
+The first command for each reference writes the winding areas, the retained strip masks and the settings. The second reserves these faces and measures the other donors. Append `--obj` to either stage to export its selected patches. Use fresh output directories for each experiment. Compare the resulting order.csv with [the published values](evidence/order4.csv). The last column is a subset of the strip contribution and is empty for other sources. For the coarser run, use `--bin-width 8` and a new runs directory. Allocate about 4.4 GiB for the fine bit grid alone, plus memory for geometry and labels. To inspect component sizes use `scipy.ndimage.label` with its default 2D connectivity on each saved keep mask and sum the two-triangle areas by label, skipping label zero.

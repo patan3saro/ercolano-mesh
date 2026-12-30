@@ -8,6 +8,8 @@ from PIL import Image
 from guard import Guard, complete, components
 from join import geometry, write_obj, read
 from whole import boundary, reserve_triangles
+from follow import high_support
+from priority import inventory
 
 
 def plane(z=10., step=4., n=5):
@@ -19,6 +21,31 @@ class TestJoin(unittest.TestCase):
     def setUp(self):
         self.guard = Guard((48,48,48),pitch=1,library=os.environ.get("BOXES_LIB"))
         self.sel = np.ones((4,4), bool)
+
+    def test_winding_confidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            values = np.array([[80, 95], [80, 79]], dtype=np.uint8)
+            for name in ("confidence", "trust"):
+                Image.fromarray(values).save(path/(name+".tif"))
+            Image.fromarray(np.array([[2, 1], [2, 2]], dtype=np.uint8)).save(path/"support.tif")
+            self.assertEqual(high_support(path, False).sum(), 3)
+            self.assertEqual(high_support(path, True).sum(), 2)
+            self.assertFalse(complete(high_support(path, True)).any())
+
+    def test_winding_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            with self.assertRaises(ValueError):
+                inventory(path)
+            for i in range(133):
+                folder = path/f"w{i:03}"
+                folder.mkdir()
+                (folder/"meta.json").write_text('{"coordinates":{"volume_uuid":"20250521135224"}}')
+            self.assertEqual(len(inventory(path)), 133)
+            (folder/"meta.json").write_text('{"volume_uuid":"123"}')
+            with self.assertRaises(ValueError):
+                inventory(path)
 
     def test_exact_margin_is_blocked(self):
         self.guard.add(plane(),self.sel)
