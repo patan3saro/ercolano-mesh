@@ -14,6 +14,31 @@ On PHerc. 800, Ercolano A followed the shape of the dominant local edge more clo
 
 The figure shows synthetic layers with known geometry. The [study](trace_study/README.md) includes the measured PHerc. 800 results and a script for plotting the same comparisons on local crops.
 
+## Related work and local checks on PHerc. 800
+
+[SheetWalk](https://github.com/musicowololo-source/sheetwalk/tree/scrolls-1.1.0) and [TurnLinks](https://github.com/marttibot/turnlinks-data/tree/4dee2c03962a7390efdf79a0ccb0625c8c85bf6f) supply winding geometry across a scroll. [Forrest’s Max-Unroll](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc0800/segments/max-unroll-20261230-RESERVED/README.txt) distinguishes local agreement from stability of the turn number. Of its reported 28,497 cm², 12,667 are trusted, 8,276 likely and 7,554 bridged. We exclude Max-Unroll bridges from the matched comparisons. As the [imaging team explains](https://vesuviuschallenge.org/2026_open_problems#the-compressed-region-problem), compression can blur the boundary between adjacent turns. A consistent turn assignment can still miss a local CT edge, and an excellent edge fit can follow the wrong turn.
+
+**What the correction adds.** Our experimental 1.51 correction keeps the input turn IDs fixed. It limits motion toward competing edges, checks shape on both triangles of each cell and tests whether an apparent gain at reduced resolution survives at native resolution. It does not resolve a physically indistinguishable contact. These preliminary measurements are separate from the [released tracer](trace_study/README.md). The experimental implementation and derived geometry remain unreleased.
+
+<details>
+<summary>Measurements, matched comparisons and failure cases · 30 December 2026</summary>
+
+| PHerc. 800, fixed input area | TurnLinks with SheetWalk | Ercolano 1.50 | Ercolano 1.51 |
+|---|---:|---:|---:|
+| Central edge test on 7,935.93 cm² of higher-confidence input | 3,616.98 | 5,000.27 | 5,641.63 |
+| All five probes pass on that input | 2,040.59 | 2,923.60 | 3,261.47 |
+| Central test on 18,579.59 cm² including estimated geometry | 6,939.53 | 9,964.28 | 11,575.06 |
+
+Areas are in cm². Rows overlap. We weight cells by their original 3D area. Higher-confidence input requires support 2, trust ≥80 and usable normals at all four corners. The central test requires an outward intensity increase above 5 from −4 to +4 native voxels at the midpoint of each cell’s shared triangle edge, an area ratio between 0.75 and 1.25, and both triangle normal cosines above 0.90. The reduced-volume objective favors this edge. Native checks use the same acquisition at 8.64 µm per voxel. These areas measure CT agreement on existing input. How much unique papyrus they represent remains unknown.
+
+**Selection and failure modes.** A cautious subset admits newly passing cells only when all five probes agree. It retains 5,109.23 cm². On a subsequent 144-block native check (4.78 cm², 14,962 centers), 83.88% of selected area passed again, versus 82.41% for 1.50. The share of the whole sample passing at both scales rose from 51.99% to 54.10%. An exploratory five-station path test on this selected grid passed 5,423 of 14,357 short paths versus 3,749 on the input. It also accepted 33 of 2,225 constructed transitions to a neighboring turn versus zero on the input when endpoints had strong contrast. These controls do not estimate the true rate of sheet switches.
+
+In an exploratory comparison on the initial 144 native blocks with matched selection area per block, native confirmation was 88.47% versus 83.97% for Max-Unroll (1.65 cm²), and 89.47% versus 81.02% for SheetWalk (0.89 cm²). We paired mutually nearest original cell centers within 8 voxels, required a normal cosine above 0.90, then ranked the passing cells on each side by reduced-scale contrast. We required all four external corners to be trusted for Max-Unroll or at least 80% confident for SheetWalk. Without equalizing selected area, the Max-Unroll comparison was 84.38% versus 83.93%, with a 95% spatial bootstrap interval of −1.28 to +2.20 percentage points for the difference. Before the cautious filter, ignoring edge direction reduces the native advantage on the full matched sets to about one percentage point. The two comparisons use different subsets of regions sampled from the original TurnLinks geometry. The selection rule was developed after inspecting the initial blocks. Overall accuracy and any gain in readability remain open questions.
+
+</details>
+
+We thank the Vesuvius Challenge, EduceLab, ESRF, the teams behind SheetWalk, TurnLinks and Winding Surface Model v3, and Forrest for sharing data, geometry and diagnostic checks. See [credits and terms](NOTICE.md).
+
 ## Repair a short interruption
 
 - **Two known endpoints in a CT section.** [Trace a candidate path](TRACING.md) and check it against the surrounding slices. The optional native backend took 237 ms versus 551 ms for our full implementation on a batch of 95 PHerc. 800 windows, with matching single-precision coordinates on that machine.
