@@ -4,6 +4,21 @@ Ercolano provides tools for working with traced papyrus sheets. **Local correcti
 
 [Use the flattening tool](uv_study/README.md) · [Check the CPU measurements](uv_study/flatboi/timing/CPU.md) · [Correct a surface](USAGE.md) · [Sources and credit](NOTICE.md)
 
+## What does Ercolano change on the same surface?
+
+On PHerc. 800, the experimental correction increased the area passing a central CT edge check from **6,939.53 to 12,170.52 cm²** on the same 18,579.59 cm² of input. That is **5,230.99 cm² more passing the test (+75.38%)**. With the earlier correction on higher-confidence input, the gain under a five-probe check was **59.83%**. The corrections target these edges. Close layers can still attract two traces to the same edge.
+
+![Share of fixed input area passing each CT check before and after local correction.](surface_join/figures/correction.png)
+
+| Task | Result | Scope |
+|---|---|---|
+| Local tracing vs TurnLinks | **19.89% lower** shape error | 3,063 five-sample windows. TurnLinks led on rising edges. |
+| Guided correction vs VC3D | **+5.59 percentage points** within five voxels | 16 sites with separate guides. Large misses increased on extreme folds. |
+| Flattening vs Flatboi | **15.37% lower** mean edge error and **32.90% lower** mean local area error | 82 windows. Flatboi had smaller high-percentile edge errors. |
+| Quick flattening vs early-stopped Flatboi | **49.24% less** median paired wall time | 60 paired runs on five other scrolls, one CPU setup. |
+
+[All percentage comparisons, gains and losses](BENCHMARKS.md) · [Check the arithmetic](compare_metrics.py) · [Local CT evidence](#related-work-and-local-checks-on-pherc-800)
+
 ## How much surface is there on PHerc. 800?
 
 On [scan 20250521135224](https://scrollprize.org/data_browser/PHerc0800), the largest inventory in our [published comparison](surface_join/README.md#what-changes-with-the-starting-reconstruction) is **23,392.10 cm²**. Of this, **1,000.90 cm²** consists of additional patches selected from existing reconstructions. The starting surface already includes estimates. The distinct area of correctly traced papyrus remains unknown.
