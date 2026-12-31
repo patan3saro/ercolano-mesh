@@ -6,13 +6,15 @@ Ercolano provides tools for working with traced papyrus sheets. **Local correcti
 
 ## PHerc. 800 · Follow a trace from the surface to the scan
 
-**Ercolano Q+ selects an estimated 12,358.92 cm² of high-confidence surface after discounting likely repeats.** A second source has a nearby trace for 10,666.24 cm² (86.30%). The estimate covers geometry. The amount of distinct readable papyrus remains unknown.
+**Ercolano R1 selects an estimated 13,899.04 cm² of high-confidence surface after discounting likely repeats.** This includes the stricter **Q2 core of 12,951.61 cm²**. For a first inspection, start with the middle panel. Follow the numbered arrows down to the same places in the original CT.
 
-[![Unwrapped PHerc. 800 CT, Q+ selection and two arrows marking the same point on the surface and in the scan.](surface_join/qplus/overview.jpg)](surface_join/qplus/README.md)
+[![Two locations on PHerc. 800 that were separate in Q+ now connect on the Q2 grid. R1 shows the surrounding surface. The two lower pairs show the CT with and without the selected traces.](surface_join/r1/overview.jpg)](surface_join/r1/README.md)
 
-[Open the unmarked surface at full size](surface_join/qplus/surface.png) · [Follow one bend](surface_join/qplus/plate-a.jpg) · [Find an isolated patch](surface_join/qplus/plate-b.jpg) · [Check a gap](surface_join/qplus/plate-c.jpg) · [Compare two neighbouring patches](surface_join/qplus/plate-d.jpg)
+[Open the unmarked surface at full size](surface_join/r1/surface.png) · [Follow one bend](surface_join/r1/plate-a.jpg) · [Find an isolated patch](surface_join/r1/plate-b.jpg) · [Check a gap](surface_join/r1/plate-c.jpg) · [Inspect the connection](surface_join/r1/plate-d.jpg)
 
-Under the same measurement rule, Q+ retains **441.49 cm² more (+3.70%)** than the largest individual input, Max-Unroll. The local CT edge check gives 34.27% for Q+ and 34.37% for Max-Unroll. [See the four comparisons, source definitions and sensitivity to overlap](surface_join/qplus/README.md#area-and-support).
+R1 retains **1,540.12 cm² more net high-confidence area (+12.46%)** than [Q+](surface_join/qplus/README.md). A second inventory has a nearby trace for 85.82% of the R1 estimate. Across all confidence levels the net estimate is **25,538.84 cm²**. The local CT edge check gives 34.11% for R1 and 34.27% for Q+. How much of the selected surface follows a distinct sheet continuously or carries readable text remains open.
+
+[See all four cases, comparisons and overlap checks](surface_join/r1/README.md) · [Recalculate the tables](surface_join/r1/check.py)
 
 ## What does Ercolano change on the same surface?
 
@@ -29,7 +31,7 @@ On PHerc. 800, the experimental correction increased the area passing a central 
 
 [All percentage comparisons, gains and losses](BENCHMARKS.md) · [Check the arithmetic](compare_metrics.py) · [Local CT evidence](#related-work-and-local-checks-on-pherc-800)
 
-## How much surface is there on PHerc. 800?
+## How much surface did earlier PHerc. 800 studies select?
 
 On [scan 20250521135224](https://scrollprize.org/data_browser/PHerc0800), changing only Ercolano’s spatial test raised the area selected for review from 1,000.90 to **1,290.64 cm² (+28.95%)**. With the same inputs and clearance, the gross inventory reached **23,681.84 cm²**. The increase in the whole inventory is 1.24%.
 

@@ -2,7 +2,7 @@
 
 The controlled test now selects **1,290.64 cm² of additional candidates**, up from 1,000.90 cm² in the original comparison. Ercolano selects existing faces, keeps their coordinates and leaves gaps open. The key question is how much of this material follows a distinct sheet continuously.
 
-For **net high-confidence area**, see the [Q+ study with annotated CT sections](qplus/README.md). Its spatial estimate and the gross inventories below have different denominators.
+For **net high-confidence area**, see the [R1 study and its Q2 core](r1/README.md#area-and-support) and [earlier Q+ measurements](qplus/README.md). These spatial estimates and the gross inventories below have different denominators.
 
 ## How far does the expansion go?
 

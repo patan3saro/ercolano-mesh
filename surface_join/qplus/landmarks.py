@@ -44,8 +44,8 @@ def verify(grid, point):
     return xyz, error
 
 
-def records():
-    with (HERE/"landmarks.csv").open(newline="", encoding="utf-8") as stream:
+def records(path=HERE / "landmarks.csv"):
+    with Path(path).open(newline="", encoding="utf-8") as stream:
         return list(csv.DictReader(stream))
 
 
@@ -53,17 +53,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plate", choices=list("ABCD"))
     parser.add_argument("chart", type=Path, help="directory with x.tif, y.tif, z.tif")
+    parser.add_argument("--points", type=Path, default=HERE / "landmarks.csv",
+                        help="landmark CSV for these plates (defaults to Q+)")
     args = parser.parse_args()
     planes = []
     for axis in "xyz":
         with Image.open(args.chart / (axis + ".tif")) as image:
             planes.append(np.array(image))
     grid = np.stack(planes, axis=-1)
-    for point in records():
-        if point["plate"] == args.plate:
-            xyz, error = verify(grid, point)
-            print(args.plate, point["arrow"], point["status"], xyz.round(4),
-                  f"residual {error:.6f} voxels")
+    points = [p for p in records(args.points) if p["plate"] == args.plate]
+    if not points:
+        parser.error(f"No landmarks found for plate {args.plate} in {args.points}")
+    for point in points:
+        xyz, error = verify(grid, point)
+        print(args.plate, point["arrow"], point["status"], xyz.round(4),
+              f"residual {error:.6f} voxels")
 
 
 if __name__ == "__main__":

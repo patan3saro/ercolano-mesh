@@ -6,7 +6,7 @@ Given a reference surface and a second tifxyz grid, which faces of the second gr
 
 ## See the selected surface on PHerc. 800
 
-The [Q+ study](qplus/README.md) follows four regions from the unwrapped scan to paired XY sections. [Plate D](qplus/plate-d.jpg) shows why two nearby patches remain separate. The [area comparison](qplus/README.md#area-and-support) measures high-confidence coverage after discounting likely repeats. The earlier experiments below include broader inventories.
+The [R1 study](r1/README.md) follows four regions from the unwrapped scan to paired XY sections. [Plate B](r1/plate-b.jpg) distinguishes two separate core patches from a small boundary triangle. [Plate D](r1/overview.jpg) shows two locations that connect in Q2 after remaining separate in [Q+](qplus/README.md). The [area comparison](r1/README.md#area-and-support) discounts likely repeats. The tools below cover earlier selection experiments.
 
 ## Run on your files
 

@@ -2,13 +2,24 @@
 
 Which results come from changing the trace itself? We kept the original 3D area weights fixed and measured how much of the same input passed an edge test after correction. Separately, we measured patch selection, guide placement, flattening and CPU time. Each experiment has its own denominator.
 
-[CT correction](#correction-on-the-same-input) · [Other tracers](#comparison-with-other-tracers) · [Patch selection](#surface-selected-for-review) · [Guides](#guided-correction) · [Flattening](#flattening-the-same-triangles) · [Speed](#cpu-time-and-gap-repair) · [Reader check](#a-known-letter)
+[Coverage](#net-high-confidence-coverage-on-pherc-800) · [CT correction](#correction-on-the-same-input) · [Other tracers](#comparison-with-other-tracers) · [Patch selection](#surface-selected-for-review) · [Guides](#guided-correction) · [Flattening](#flattening-the-same-triangles) · [Speed](#cpu-time-and-gap-repair) · [Reader check](#a-known-letter)
 
 ## Net high-confidence coverage on PHerc. 800
 
-With the same eight-voxel proximity rule, Q+ retains 12,358.92 cm², against 11,917.43 cm² for Max-Unroll, 7,450.44 cm² for TurnLinks and 6,348.20 cm² for SheetWalk. The gain over the largest single input is **3.70%**. The highest local CT edge rate belongs to TurnLinks (34.95% against 34.27% for Q+). This experiment measures the yield of selecting existing geometry. The experiments below separately measure how much a correction changes a trace.
+At an eight-voxel repeat distance, R1 retains an estimated **13,899.04 cm²**. It includes a stricter Q2 core of **12,951.61 cm²**. Each input and selection uses the same four-corner rule with the original source labels. Multiple inventories contribute geometry to Ercolano.
 
-[Four annotated cases and all tolerances](surface_join/qplus/README.md) · [Recalculate the comparisons](surface_join/qplus/check.py)
+| Comparison | Net high-confidence area in cm² | R1 gain | Local CT edge rate |
+|---|---:|---:|---:|
+| R1 | 13,899.04 | — | 34.11% |
+| Q2 | 12,951.61 | +7.32% | 34.21% |
+| Q+ | 12,358.92 | +12.46% | 34.27% |
+| Max-Unroll | 11,917.43 | +16.63% | 34.37% |
+| TurnLinks | 7,450.44 | +86.55% | 34.95% |
+| SheetWalk | 6,348.20 | +118.94% | 33.47% |
+
+R1 leads here in high-confidence coverage. TurnLinks has the highest observed edge rate on the 325 shared blocks. M2 retains the most net area across all confidence levels at this distance, 25,792.88 cm² against 25,538.84 cm² for R1. The advantage in selection yield leaves tracing accuracy unresolved. The experiments below separately measure how much a correction changes a trace.
+
+[Annotated cases and four repeat distances](surface_join/r1/README.md) · [Recalculate the comparisons](surface_join/r1/check.py) · [Earlier Q+ measurements](surface_join/qplus/README.md)
 
 ## Correction on the same input
 

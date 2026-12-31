@@ -1,5 +1,7 @@
 # PHerc. 800 · Following the surface with Ercolano Q+
 
+[See how R1 and its Q2 core change the same four windows](../r1/README.md#four-local-comparisons)
+
 **12,358.92 cm²** is our estimate of high-confidence surface after discounting likely repeats on [scan 20250521135224](https://scrollprize.org/data_browser/PHerc0800). Q+ selects parts of existing traces for inspection. It preserves their 3D coordinates and leaves gaps open. The estimate describes geometry. How much of it belongs to distinct recto, carries ink or can be read remains unknown.
 
 [Full-size surface without annotations](surface.png) · [Four local comparisons](#four-local-comparisons) · [Area and support](#area-and-support) · [Local checks](#local-checks) · [Check the numbers and arrows](#check-the-numbers-and-arrows)
