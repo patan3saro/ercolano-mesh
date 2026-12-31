@@ -4,6 +4,42 @@ Ercolano provides tools for working with traced papyrus sheets. **Local correcti
 
 [Use the flattening tool](uv_study/README.md) · [Check the CPU measurements](uv_study/flatboi/timing/CPU.md) · [Correct a surface](USAGE.md) · [Sources and credit](NOTICE.md)
 
+## PHerc. 800 · Where can I inspect more of the sheet?
+
+**14,311.85 cm² of estimated net high-confidence geometry** in Ercolano R7. The selection keeps every R3 high-confidence cell and adds **386.02 cm² net** in that tier. Across all levels we estimate **26,515.48 cm² net** after discounting likely repeats. A reviewer can follow marked locations from the unwrapped surface back to the original CT.
+
+[Inspect the R7 evidence](surface_join/r7/README.md) · [Try the display and flattening tools](surface_join/r7/README.md#run-the-tools) · [Check the original five-scroll study](EVALUATION.md) · [Earlier R3 measurements](surface_join/r3/README.md)
+
+[![PHerc. 800 site C. The top row places a CT surface image next to R3 and R7. Turquoise marks new cells. The arrows point to matching positions in the two XY sections below.](surface_join/r7/figures/site-C.jpg)](surface_join/r7/figures/site-C.jpg)
+
+**Site C.** The same 4.84 mm window contains 464 complete high-confidence cells in R3 and 603 in R7. Compare arrow 2 in the upper right with the bottom row. Black gaps remain open. Other examples show [a bend](surface_join/r7/figures/site-A.jpg), [separate traces](surface_join/r7/figures/site-B.jpg) and [a nearly unchanged region](surface_join/r7/figures/site-D.jpg). Figures adapted from Vesuvius Challenge CT, TurnLinks and SheetWalk under [CC BY-NC 4.0](NOTICE.md#r7-evidence).
+
+### Does the correction help with ink?
+
+On **PHerc. 306B**, [Warner and Bodill](READING.md) had identified an omicron and a surface error. Without using their ink tracing or any reader score as a guide, Ercolano corrected the local surface. In the compact window, the strongest Reader V5 responses then matched **39,401 of 43,952 marked pixels (89.65%)**, up from **34,494 (78.48%)** at the same selection size. The M7-based surface reached 39,972. With Reader V4 on the neighbouring region, Ercolano led with 39,089, a net gain of 12,302 over the starting trace. These tests concern known writing. We have no new transcription from PHerc. 800.
+
+[See all 18 comparisons and the reusable scoring tool](READING.md) · [Check the paired counts](reading_counts.csv) · [See the gain and loss plot](reading.png)
+
+### How does R7 compare on the same PHerc. 800 scan?
+
+| High-confidence selection | Estimated net cm² | R7 area gain | ATLAS agreement | Long gaps |
+|---|---:|---:|---:|---:|
+| Ercolano R7 | **14,311.85** | — | **91.76%** | **9.53%** |
+| Ercolano R3 | 13,925.83 | +2.77% | 90.50% | 10.11% |
+| Max-Unroll | 11,917.43 | +20.09% | 82.75% | 13.60% |
+| TurnLinks | 7,450.44 | +92.09% | 74.22% | 11.75% |
+| SheetWalk | 6,348.20 | +125.45% | 65.53% | 9.87% |
+
+Each gain uses that row’s area as its denominator. Ercolano selects from existing community reconstructions. We applied the same eight-voxel repeat discount to each inventory, with source-specific confidence labels. ATLAS agreement averages the percentage of sampled locations per patch within six voxels and 25° of the selected geometry across 2,022 patches. Long gaps are intervals greater than 64 voxels on 768 radial rays. The [R7 study](surface_join/r7/README.md) reports sensitivity to the distance rule, possible layer confusion and checks where another method leads.
+
+**View a nearby depth without changing the trace.** On 512 new CT blocks the four-profile tool increased mean edge support from 38.66% to **43.79%** on fixed R7 geometry, compared with our earlier balanced display. Max-Unroll’s high tier reached 44.27% with the same tool. The faster two-profile mode reached 43.21% at **1.41×** the speed of our balanced routine on one CPU core. Edge support measures local contrast. A strong edge can belong to a neighbouring layer.
+
+[Check all overlap distances](surface_join/r7/data/area.csv) · [Locate the changes by height](surface_join/r7/data/bands.csv) · [CPU times and trade-offs](surface_join/r7/README.md#cpu-comparisons)
+
+
+<details>
+<summary>Previous R3 overview, original CT comparison and links</summary>
+
 ## PHerc. 800 · Follow a trace from the surface to the scan
 
 **Ercolano R3 retains an estimated 13,925.83 cm² of net high-confidence geometry**, including the previous R1 selection. The estimate across all confidence levels is **25,746.52 cm²**. The stricter Q2 core (12,951.61 cm²) is included in both. The areas describe geometry. How much text is legible remains open.
@@ -33,6 +69,8 @@ R3 selects from several inventories. Compared with Max-Unroll, the largest indiv
 **Inspect the same cells at a nearby depth.** On 128 additional blocks, the [balanced view](surface_join/r3/README.md#does-changing-display-depth-help) raised the R3 edge rate from 34.91% to 38.78% without moving the mesh. It ran **1.39× faster** than our cautious view on one CPU. The cautious view retained a slight lead on the two-scale check. A stronger edge can still belong to a neighbouring sheet.
 
 [Four repeat distances and comparisons](surface_join/r3/README.md#what-changes-in-area) · [Recalculate the tables](surface_join/r3/check.py) · [Earlier R1 plates and benchmarks](surface_join/r1/README.md)
+
+</details>
 
 ## What does Ercolano change on the same surface?
 

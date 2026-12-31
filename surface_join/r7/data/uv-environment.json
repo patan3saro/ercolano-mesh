@@ -1,0 +1,16 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "scipy": "1.17.0",
+  "shapely": "2.1.2",
+  "numpy": "2.3.5",
+  "core": 0,
+  "threads": 1,
+  "repeats": 3,
+  "rss_KiB": 168728,
+  "sha256": {
+    "quick_uv.py": "1f0a31b826f2dc70f044c6844d17796c860fffb738631e6ebd9e258d1200f52c",
+    "factor.cpp": "919195bb040bbcf90ef52abc6b2448ff667ad68cb040d0ee822a81147907a9dc",
+    "flatten.py": "3968f85225a7c2fd41a7a98e8d0798af492353f4d02aeb8642cbfb607b6ac2aa"
+  }
+}

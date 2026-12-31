@@ -1,0 +1,12 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "threads": 1,
+  "peak_rss_KiB": 1508472,
+  "sha256": {
+    "offsets.cpp": "28f7511b03f2d9812a8879ac4d5178142c416d6f4b9ec444119f8e3a4804d074",
+    "profile.cpp": "8717c07bf8fc46e8107a87ff6b9553e29002f28ec101072bfeeb77f96bf436d1"
+  }
+}
