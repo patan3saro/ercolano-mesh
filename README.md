@@ -12,7 +12,19 @@ Ercolano provides tools for working with traced papyrus sheets. **Local correcti
 
 [Open the unmarked surface at full size](surface_join/r1/surface.png) · [Follow one bend](surface_join/r1/plate-a.jpg) · [Find an isolated patch](surface_join/r1/plate-b.jpg) · [Check a gap](surface_join/r1/plate-c.jpg) · [Inspect the connection](surface_join/r1/plate-d.jpg)
 
-R1 retains **1,540.12 cm² more net high-confidence area (+12.46%)** than [Q+](surface_join/qplus/README.md). A second inventory has a nearby trace for 85.82% of the R1 estimate. Across all confidence levels the net estimate is **25,538.84 cm²**. The local CT edge check gives 34.11% for R1 and 34.27% for Q+. How much of the selected surface follows a distinct sheet continuously or carries readable text remains open.
+### How does R1 compare on the same scan?
+
+R1 retains **1,540.12 cm² more net high-confidence area (+12.46%)** than [Q+](surface_join/qplus/README.md). A second inventory has a nearby trace for 85.82% of the R1 estimate. Across all confidence levels the net estimate is **25,538.84 cm²**.
+
+| High-confidence selection | Net area (cm²) | R1 area gain | CT edge check | Crossings per ray | Long gaps |
+|---|---:|---:|---:|---:|---:|
+| Ercolano R1 | **13,899.04** | — | 34.11% | **67.03** | 10.12% |
+| Earlier Q+ | 12,358.92 | +12.46% | 34.27% | 59.80 | 12.82% |
+| Max-Unroll | 11,917.43 | +16.63% | 34.37% | 57.96 | 13.60% |
+| TurnLinks | 7,450.44 | +86.55% | **34.95%** | 39.35 | 11.75% |
+| SheetWalk | 6,348.20 | +118.94% | 33.47% | 36.46 | **9.87%** |
+
+R1 selects from multiple inventories and leads in coverage under the [eight-voxel overlap rule](surface_join/r1/README.md#area-and-support). TurnLinks has the highest local edge rate on the [325 shared CT blocks](surface_join/r1/README.md#local-checks). On 768 radial rays, SheetWalk has the smallest fraction of gaps over 64 voxels. Repeated traces and folds can add crossings. These checks leave layer identity and text legibility open.
 
 [See all four cases, comparisons and overlap checks](surface_join/r1/README.md) · [Recalculate the tables](surface_join/r1/check.py)
 
