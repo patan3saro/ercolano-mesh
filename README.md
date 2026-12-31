@@ -4,6 +4,12 @@ Ercolano provides tools for working with traced papyrus sheets. **Local correcti
 
 [Use the flattening tool](uv_study/README.md) · [Check the CPU measurements](uv_study/flatboi/timing/CPU.md) · [Correct a surface](USAGE.md) · [Sources and credit](NOTICE.md)
 
+## How much surface is there on PHerc. 800?
+
+On [scan 20250521135224](https://scrollprize.org/data_browser/PHerc0800), the largest inventory in our [published comparison](surface_join/README.md#what-changes-with-the-starting-reconstruction) is **23,392.10 cm²**. Of this, **1,000.90 cm²** consists of additional patches selected from existing reconstructions. The starting surface already includes estimates. The distinct area of correctly traced papyrus remains unknown.
+
+A more permissive search reached **24,354.86 cm²**. It admitted isolated faces and weaker evidence. We report it separately because coverage alone cannot tell whether two traces follow the same sheet. [Component counts, controls and external benchmarks](surface_join/coverage.md)
+
 ## How much of a second surface can we keep?
 
 The [patch selection tool](surface_join/README.md) takes tifxyz charts and exports candidate patches as triangles for review. It preserves the input vertices and leaves gaps between patches open. Use it when overlapping reconstructions make it hard to see which parts of a second chart are worth inspecting.
