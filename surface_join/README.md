@@ -6,6 +6,8 @@ Given a reference surface and a second tifxyz grid, which faces of the second gr
 
 ## See the selected surface on PHerc. 800
 
+The [R3 update](r3/README.md) reports the extended selection and includes a [local reader](r3/README.md#try-the-ct-tool) that tests nearby display depths with fixed 3D geometry.
+
 The [R1 study](r1/README.md) follows four regions from the unwrapped scan to paired XY sections. [Plate B](r1/plate-b.jpg) distinguishes two separate core patches from a small boundary triangle. [Plate D](r1/overview.jpg) shows two locations that connect in Q2 after remaining separate in [Q+](qplus/README.md). The [area comparison](r1/README.md#area-and-support) discounts likely repeats. The tools below cover earlier selection experiments.
 
 ## Run on your files

@@ -6,20 +6,19 @@ Which results come from changing the trace itself? We kept the original 3D area 
 
 ## Net high-confidence coverage on PHerc. 800
 
-At an eight-voxel repeat distance, R1 retains an estimated **13,899.04 cm²**. It includes a stricter Q2 core of **12,951.61 cm²**. Each input and selection uses the same four-corner rule with the original source labels. Multiple inventories contribute geometry to Ercolano.
+Under the same eight-voxel repeat rule, R3 retains an estimated **13,925.83 cm²**, including the 12,951.61 cm² Q2 core. Area gains compare R3 with the net high-confidence area in each row. CT percentages average the share of qualifying cell centres passing the original local edge check on 325 shared blocks.
 
-| Comparison | Net high-confidence area in cm² | R1 gain | Local CT edge rate |
+| Comparison | Net high-confidence area in cm² | R3 gain | Local CT edge rate |
 |---|---:|---:|---:|
-| R1 | 13,899.04 | — | 34.11% |
-| Q2 | 12,951.61 | +7.32% | 34.21% |
-| Q+ | 12,358.92 | +12.46% | 34.27% |
-| Max-Unroll | 11,917.43 | +16.63% | 34.37% |
-| TurnLinks | 7,450.44 | +86.55% | 34.95% |
-| SheetWalk | 6,348.20 | +118.94% | 33.47% |
+| R3 | 13,925.83 | — | 34.12% |
+| R1 | 13,899.04 | +0.19% | 34.11% |
+| Max-Unroll | 11,917.43 | +16.85% | 34.37% |
+| TurnLinks | 7,450.44 | +86.91% | 34.95% |
+| SheetWalk | 6,348.20 | +119.37% | 33.47% |
 
-R1 leads here in high-confidence coverage. TurnLinks has the highest observed edge rate on the 325 shared blocks. M2 retains the most net area across all confidence levels at this distance, 25,792.88 cm² against 25,538.84 cm² for R1. The advantage in selection yield leaves tracing accuracy unresolved. The experiments below separately measure how much a correction changes a trace.
+R3 selects from several existing reconstructions and leads here on high-confidence coverage. M2 retains slightly more net area overall at this distance, 25,792.88 cm² against 25,746.52 cm² for R3. TurnLinks leads on the shared original edge check. The separate experiments below measure what Ercolano changes on a fixed input.
 
-[Annotated cases and four repeat distances](surface_join/r1/README.md) · [Recalculate the comparisons](surface_join/r1/check.py) · [Earlier Q+ measurements](surface_join/qplus/README.md)
+[Latest area, CT and timing results](surface_join/r3/README.md) · [Recalculate R3](surface_join/r3/check.py) · [Earlier R1, Q+ and Q2 comparisons](surface_join/r1/README.md)
 
 ## Correction on the same input
 
@@ -111,7 +110,23 @@ Standard Ercolano lowered both means in 81 of 82 windows on PHerc. 800. The mean
 
 ## CPU time and gap repair
 
-- **Flattening.** Against early-stopped Flatboi, Ercolano quick saved a median **46.62%** of elapsed time within pairs on three PHerc. 800 patches (24/24 faster) and **49.24%** on five other scrolls (58/60 faster). Early-stopped Flatboi beat standard Ercolano on all 24 original pairs. [Machine, timing and controls](uv_study/flatboi/timing/CPU.md)
+We timed Ercolano quick and the Flatboi optimiser from VC3D on matching patches. Process CPU measures time the process spent on the CPU. Elapsed time measures the wait for the in-memory flattening call. Lower times and speedups above 1 favour quick.
+
+| Sample | Clock | Quick median (ms) | Flatboi early stop (ms) | Speedup | Time saved | Faster pairs |
+|---|---|---:|---:|---:|---:|---:|
+| PHerc. 800, three patches | CPU | 183.63 | 367.15 | **1.85×** | 45.87% | 24/24 |
+| Same patches | Elapsed | 183.69 | 370.83 | **1.87×** | 46.62% | 24/24 |
+| Five other scrolls, 15 windows | CPU | 131.39 | 225.50 | **1.87×** | 46.62% | 58/60 |
+| Same windows | Elapsed | 131.40 | 228.99 | **1.97×** | 49.24% | 58/60 |
+
+For every pair, speedup is Flatboi time / quick time and time saved is 100 × (1 − quick time / Flatboi time). We take the median of each measure across pairs. Each time in milliseconds is also a separate median. Repeated timings measure machine variability on the same windows. We used one logical CPU on a virtualised AMD EPYC 9V74 host. The timings exclude file access, CT acquisition, surface extraction and rendering. [Raw runs on PHerc. 800](uv_study/flatboi/timing/evidence/runs.csv) · [Five-scroll replication](uv_study/flatboi/timing/evidence_other/runs.csv) · [Recalculate both clocks](compare_metrics.py)
+
+![Individual CPU speedups relative to early-stopped Flatboi for 84 paired runs](surface_join/r3/speed.svg)
+
+**How much does the baseline matter?** On PHerc. 800, switching the reference to Flatboi’s 50-step default raises the observed CPU speedup to 19.58×. Flatboi’s early stop alone is 10.19× faster than its default in this test. We lead with the faster reference. Early-stopped Flatboi beat standard Ercolano in all 24 original pairs. Different solvers and stopping criteria produce different UV coordinates. [All settings](uv_study/flatboi/timing/evidence/comparisons.csv) · [Timing protocol and limitations](uv_study/flatboi/timing/CPU.md)
+
+**What can we compare with other CPU projects?** [HerculeX](https://github.com/adambetka2/HerculeX/tree/c1fe85f73371fb6f9c4eab254bbe1e91dc6d7f5b) reports about 15 minutes on an M1 Pro CPU for tracing a PHerc. 1545 slab. [TurnLinks](https://github.com/marttibot/turnlinks/tree/c0fe88b97f256017d932d619f5a5fb4b6b8a90a7) reports 2.2–7.6 hours on 20–24 CPU threads for most of its whole-scroll runs. Our measurements start with an existing mesh and end with planar coordinates. Neither published workload provides a matched flattening time. We make no speed claim against those two pipelines.
+
 - **Local tracing.** The native backend took 237 instead of 551 ms on 95 windows, a **56.99%** reduction compared with our full implementation. [Tracing protocol](TRACING.md)
 - **Guide checks.** On synthetic 65 × 65 meshes with 30 guides, time fell from 120.19 to 45.22 ms, a **62.38%** reduction. Small meshes did not show a consistent win. [CPU measurements](CPU.md)
 - **Missing depths.** For 509 masked 7 × 7 gaps, mean error fell **22.59%** against the mean of two line estimates and **2.67%** against a squared-Laplacian fit. The corresponding reductions on 517 smaller 3 × 3 gaps were 12.29% and 1.61%. [Gap tests](GAPS.md)

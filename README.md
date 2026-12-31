@@ -6,27 +6,33 @@ Ercolano provides tools for working with traced papyrus sheets. **Local correcti
 
 ## PHerc. 800 · Follow a trace from the surface to the scan
 
-**Ercolano R1 selects an estimated 13,899.04 cm² of high-confidence surface after discounting likely repeats.** This includes the stricter **Q2 core of 12,951.61 cm²**. For a first inspection, start with the middle panel. Follow the numbered arrows down to the same places in the original CT.
+**Ercolano R3 retains an estimated 13,925.83 cm² of net high-confidence geometry**, including the previous R1 selection. The estimate across all confidence levels is **25,746.52 cm²**. The stricter Q2 core (12,951.61 cm²) is included in both. The areas describe geometry. How much text is legible remains open.
+
+[Inspect the R3 evidence](surface_join/r3/README.md) · [Try the reversible CT display tool](surface_join/r3/README.md#try-the-ct-tool) · [Check the CPU speedups](#a-faster-cpu-option-for-flattening)
+
+The R1 plate below shows a region retained in R3. Start with the middle panel and follow the numbered arrows down to the same places in the original CT.
 
 [![Two locations on PHerc. 800 that were separate in Q+ now connect on the Q2 grid. R1 shows the surrounding surface. The two lower pairs show the CT with and without the selected traces.](surface_join/r1/overview.jpg)](surface_join/r1/README.md)
 
 [Open the unmarked surface at full size](surface_join/r1/surface.png) · [Follow one bend](surface_join/r1/plate-a.jpg) · [Find an isolated patch](surface_join/r1/plate-b.jpg) · [Check a gap](surface_join/r1/plate-c.jpg) · [Inspect the connection](surface_join/r1/plate-d.jpg)
 
-### How does R1 compare on the same scan?
+### How does R3 compare on the same scan?
 
-R1 retains **1,540.12 cm² more net high-confidence area (+12.46%)** than [Q+](surface_join/qplus/README.md). A second inventory has a nearby trace for 85.82% of the R1 estimate. Across all confidence levels the net estimate is **25,538.84 cm²**.
+R3 adds **26.79 cm²** of net high-confidence geometry and **207.69 cm²** net overall relative to [R1](surface_join/r1/README.md). Another inventory has a nearby trace for 85.81% of R3's net high-confidence area. The area gain below is relative to each row using the same four-corner rule and eight-voxel discount for likely repeats.
 
-| High-confidence selection | Net area (cm²) | R1 area gain | CT edge check | Crossings per ray | Long gaps |
+| High-confidence selection | Net area (cm²) | R3 area gain | CT edge check | Crossings per ray | Long gaps |
 |---|---:|---:|---:|---:|---:|
-| Ercolano R1 | **13,899.04** | — | 34.11% | **67.03** | 10.12% |
-| Earlier Q+ | 12,358.92 | +12.46% | 34.27% | 59.80 | 12.82% |
-| Max-Unroll | 11,917.43 | +16.63% | 34.37% | 57.96 | 13.60% |
-| TurnLinks | 7,450.44 | +86.55% | **34.95%** | 39.35 | 11.75% |
-| SheetWalk | 6,348.20 | +118.94% | 33.47% | 36.46 | **9.87%** |
+| Ercolano R3 | **13,925.83** | — | 34.12% | **67.15** | 10.11% |
+| Ercolano R1 | 13,899.04 | +0.19% | 34.11% | 67.03 | 10.12% |
+| Max-Unroll | 11,917.43 | +16.85% | 34.37% | 57.96 | 13.60% |
+| TurnLinks | 7,450.44 | +86.91% | **34.95%** | 39.35 | 11.75% |
+| SheetWalk | 6,348.20 | +119.37% | 33.47% | 36.46 | **9.87%** |
 
-R1 selects from multiple inventories and leads in coverage under the [eight-voxel overlap rule](surface_join/r1/README.md#area-and-support). TurnLinks has the highest local edge rate on the [325 shared CT blocks](surface_join/r1/README.md#local-checks). On 768 radial rays, SheetWalk has the smallest fraction of gaps over 64 voxels. Repeated traces and folds can add crossings. These checks leave layer identity and text legibility open.
+R3 selects from several inventories. Compared with Max-Unroll, the largest individual input by this rule, R3 retains 2,008.40 cm² more net high-confidence geometry. TurnLinks has the highest original edge rate on the 325 shared CT blocks. This rate averages the fraction of eligible centres passing a local contrast check in each block. On 768 radial rays, SheetWalk has the smallest fraction of intervals longer than 64 voxels (552.96 µm). Repeated traces and folds can add crossings.
 
-[See all four cases, comparisons and overlap checks](surface_join/r1/README.md) · [Recalculate the tables](surface_join/r1/check.py)
+**Inspect the same cells at a nearby depth.** On 128 additional blocks, the [balanced view](surface_join/r3/README.md#does-changing-display-depth-help) raised the R3 edge rate from 34.91% to 38.78% without moving the mesh. It ran **1.39× faster** than our cautious view on one CPU. The cautious view retained a slight lead on the two-scale check. A stronger edge can still belong to a neighbouring sheet.
+
+[Four repeat distances and comparisons](surface_join/r3/README.md#what-changes-in-area) · [Recalculate the tables](surface_join/r3/check.py) · [Earlier R1 plates and benchmarks](surface_join/r1/README.md)
 
 ## What does Ercolano change on the same surface?
 
@@ -39,7 +45,7 @@ On PHerc. 800, the experimental correction increased the area passing a central 
 | Local tracing vs TurnLinks | **19.89% lower** shape error | 3,063 five-sample windows. TurnLinks led on rising edges. |
 | Guided correction vs VC3D | **+5.59 percentage points** within five voxels | 16 sites with separate guides. Large misses increased on extreme folds. |
 | Flattening vs Flatboi | **15.37% lower** mean edge error and **32.90% lower** mean local area error | 82 windows. Flatboi had smaller high-percentile edge errors. |
-| Quick flattening vs early-stopped Flatboi | **49.24% less** median paired wall time | 60 paired runs on five other scrolls, one CPU setup. |
+| Quick flattening vs early-stopped Flatboi | **1.87× CPU speedup** and **1.97× elapsed speedup** | 60 pairs on five other scrolls. Faster in 58. [Protocol](#a-faster-cpu-option-for-flattening) |
 
 [All percentage comparisons, gains and losses](BENCHMARKS.md) · [Check the arithmetic](compare_metrics.py) · [Local CT evidence](#related-work-and-local-checks-on-pherc-800)
 
@@ -117,11 +123,20 @@ Both tools run on a CPU. They assume the anchors belong to one sheet. Check for 
 
 ## A faster CPU option for flattening
 
-On three PHerc. 800 patches we measured **0.184 s** per patch with Ercolano quick and **0.371 s** with the Flatboi optimiser from Volume Cartographer (VC3D) using its optional early stop. These are medians on one logical CPU. Quick took less time in all 24 paired measurements. The median time saving within pairs was **46.6%**. We chose the quick setting after pilot tests on these same patches.
+**Quick flattening achieved a 1.85× CPU speedup on PHerc. 800 and a 1.87× speedup on five other scrolls.** Both comparisons use VC3D’s Flatboi optimiser with its optional early stop. We timed the same fixed 3D geometry on one logical CPU. Each pair uses the same patch and measurement block.
+
+| Sample | Median process CPU per call, quick / Flatboi | CPU speedup | Elapsed speedup | Quick faster |
+|---|---:|---:|---:|---:|
+| PHerc. 800, three patches | 183.63 / 367.15 ms | **1.85×** | **1.87×** | 24/24 |
+| Five other scrolls, 15 windows | 131.39 / 225.50 ms | **1.87×** | **1.97×** | 58/60 |
+
+Speedup is the median of Flatboi time divided by quick time within each pair. The two times in milliseconds use separate medians, so dividing the displayed milliseconds can give a different answer. [Check both clocks and competing settings](BENCHMARKS.md#cpu-time-and-gap-repair).
+
+![CPU speedup per matched pair. Ercolano quick used less CPU time in 24 of 24 pairs on PHerc. 800 and 58 of 60 pairs on five other scrolls.](surface_join/r3/speed.svg)
 
 ![Wall times on the three PHerc. 800 patches. The default Flatboi solver, early stopping, Ercolano and the quick option all use the same physical geometry.](uv_study/cpu.png)
 
-We repeated the two faster settings on 15 windows from five other scrolls. Quick took less time in **58 of 60 pairs**, with a median paired saving of **49.2%**. Its mean absolute edge and area errors were lower on all 15 windows than those of early-stopped Flatboi. The measurements cover in-memory optimisation on one machine. Different solvers target different distortions. With early stopping, Flatboi was faster than standard Ercolano in all 24 pairs on PHerc. 800.
+We chose quick after pilot tests on the three PHerc. 800 patches. On the 15 follow-up windows, mean absolute edge-length error was 0.4067% for quick and 0.4807% for early-stopped Flatboi. Mean local area error was 0.4894% and 0.7758%, respectively. The two solvers optimise different objectives. Early-stopped Flatboi beat standard Ercolano in all 24 initial pairs. The timings cover in-memory flattening only.
 
 [Raw times](uv_study/flatboi/timing/evidence/runs.csv) · [Five-scroll follow-up](uv_study/flatboi/timing/evidence_other/runs.csv) · [Geometry at each speed](uv_study/flatboi/timing/evidence/quality.csv)
 

@@ -120,13 +120,28 @@ def report():
                     if not (a.keys() == b.keys() and len(a) == size):
                         raise ValueError("Different comparison sets")
                     contrast(f"{sample} {ref}/{target} {metric}", mean(a.values()), mean(b.values()))
-    for suffix in ("", "_other"):
+    for suffix, sample, expected in (("", "PHerc. 800", 24), ("_other", "Five other scrolls", 60)):
         pairs = {}
         for r in rows(f"uv_study/flatboi/timing/evidence{suffix}/runs.csv"):
-            if int(r["warmup"]) == 0:
-                pairs.setdefault((r["case"], r["block"]), {})[r["arm"]] = int(r["wall_ns"])
-        diff = [percent(v["early"], v["quick"]) for v in pairs.values()]
-        print(f"Quick vs early stop {len(diff)} pairs, median change {median(diff):+.2f}%")
+            if int(r["warmup"]) or r["arm"] not in ("quick", "early"):
+                continue
+            pair = pairs.setdefault((r["case"], r["block"]), {})
+            if r["arm"] in pair:
+                raise ValueError(f"Duplicate timing for {sample}")
+            pair[r["arm"]] = r
+        if len(pairs) != expected or any(set(p) != {"quick", "early"} for p in pairs.values()):
+            raise ValueError(f"Incomplete timing pairs for {sample}")
+        for clock, label in (("process_ns", "process CPU"), ("wall_ns", "elapsed")):
+            early = [int(p["early"][clock]) for p in pairs.values()]
+            quick = [int(p["quick"][clock]) for p in pairs.values()]
+            if min(early + quick) <= 0:
+                raise ValueError(f"Invalid {label} timing for {sample}")
+            speed = [a / b for a, b in zip(early, quick)]
+            diff = [percent(a, b) for a, b in zip(early, quick)]
+            print(f"{sample} {label}, quick {median(quick)/1e6:.2f} ms vs early stop "
+                  f"{median(early)/1e6:.2f} ms, median speedup {median(speed):.2f}x, "
+                  f"paired change {median(diff):+.2f}%, "
+                  f"faster in {sum(v < 0 for v in diff)}/{len(diff)} pairs")
     reading = rows("reading_counts.csv")
     for r in reading:
         if r["surface"] == "spline":

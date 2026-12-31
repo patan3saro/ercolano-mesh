@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="445" viewBox="0 0 1160 445" role="img">
+<title>Quick flattening compared with early-stopped Flatboi on one logical CPU</title>
+<desc>Each circle represents a matched run. Diamonds mark median CPU speedups of 1.85 and 1.87 times.</desc>
+<rect width="1160" height="445" rx="14" fill="#f7f6f1"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#153941">
+<text x="35" y="46" font-size="29" font-weight="bold">Flattening the same patch on one CPU</text>
+<text x="35" y="82" font-size="19">Flatboi with early stopping ÷ Ercolano quick   ·   Process time per matched run</text>
+<path d="M372.7 123 v211" stroke="#526669" stroke-width="1.5"/>
+<text x="372.7" y="363" text-anchor="middle" font-size="18">1×</text>
+<path d="M522.0 123 v211" stroke="#c9d5d4" stroke-width="1.5"/>
+<text x="522.0" y="363" text-anchor="middle" font-size="18">2×</text>
+<path d="M671.3 123 v211" stroke="#c9d5d4" stroke-width="1.5"/>
+<text x="671.3" y="363" text-anchor="middle" font-size="18">3×</text>
+<path d="M820.7 123 v211" stroke="#c9d5d4" stroke-width="1.5"/>
+<text x="820.7" y="363" text-anchor="middle" font-size="18">4×</text>
+<path d="M970.0 123 v211" stroke="#c9d5d4" stroke-width="1.5"/>
+<text x="970.0" y="363" text-anchor="middle" font-size="18">5×</text>
+<text x="372.7" y="114" text-anchor="middle" font-size="16">Equal time</text>
+<text x="35" y="167" font-size="21" font-weight="bold">PHerc. 800</text>
+<text x="35" y="195" font-size="17">Faster in 24 of 24 pairs</text>
+<circle cx="407.12" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="419.04" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="423.19" cy="163" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="430.04" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="430.14" cy="181" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="430.30" cy="154" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="434.12" cy="163" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="483.13" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="489.70" cy="163" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="493.40" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="494.26" cy="181" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="499.09" cy="163" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="499.36" cy="154" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="505.94" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="514.02" cy="163" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="528.82" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="529.10" cy="163" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="546.16" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="554.04" cy="163" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="555.23" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="558.78" cy="181" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="588.51" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="609.85" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="778.89" cy="172" r="4" fill="#177f76" opacity=".85"/>
+<path d="M499.22 124 l8 9 -8 9 -8 -9 z" fill="#efb44b" stroke="#16383e" stroke-width="2"/>
+<text x="1067" y="174" text-anchor="middle" font-size="31" font-weight="bold">1.85×</text>
+<text x="1067" y="197" text-anchor="middle" font-size="16">median</text>
+<text x="35" y="277" font-size="21" font-weight="bold">Five other scrolls</text>
+<text x="35" y="305" font-size="17">Faster in 58 of 60 pairs</text>
+<circle cx="334.14" cy="282" r="4" fill="#ac5533" opacity=".85"/>
+<circle cx="354.64" cy="282" r="4" fill="#ac5533" opacity=".85"/>
+<circle cx="405.06" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="414.76" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="418.98" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="419.17" cy="291" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="420.72" cy="264" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="434.19" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="439.29" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="441.01" cy="291" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="446.13" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="449.72" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="450.68" cy="291" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="450.90" cy="264" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="451.17" cy="300" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="452.05" cy="255" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="457.64" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="458.02" cy="309" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="458.81" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="460.26" cy="291" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="461.23" cy="264" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="461.43" cy="300" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="464.42" cy="255" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="466.64" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="470.50" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="475.17" cy="291" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="481.12" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="492.22" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="499.41" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="502.84" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="503.32" cy="291" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="505.19" cy="264" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="521.62" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="522.88" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="524.22" cy="291" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="531.42" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="534.79" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="535.18" cy="291" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="536.52" cy="264" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="536.54" cy="300" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="539.38" cy="255" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="545.48" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="549.23" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="556.83" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="558.66" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="567.85" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="573.40" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="585.76" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="586.29" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="590.88" cy="291" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="609.34" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="611.76" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="624.97" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="625.55" cy="273" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="684.81" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="734.08" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="754.30" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="785.89" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="870.29" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<circle cx="934.56" cy="282" r="4" fill="#177f76" opacity=".85"/>
+<path d="M503.08 234 l8 9 -8 9 -8 -9 z" fill="#efb44b" stroke="#16383e" stroke-width="2"/>
+<text x="1067" y="284" text-anchor="middle" font-size="31" font-weight="bold">1.87×</text>
+<text x="1067" y="307" text-anchor="middle" font-size="16">median</text>
+<text x="35" y="411" font-size="18">Each dot is one pair. Diamonds mark medians. Values above 1× favour Ercolano quick.</text>
+</g></svg>
