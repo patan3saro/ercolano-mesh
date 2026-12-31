@@ -56,6 +56,40 @@ def report():
     charts = rows("surface_join/evidence/pages.csv")
     start = sum(float(r["input_cm2"]) for r in charts)
     contrast("Pages / cm²", start, start + sum(float(r["selected_cm2"]) for r in charts))
+    updated = rows("surface_join/evidence/pages_oriented.csv")
+    if len(charts) != 82 or len(updated) != 82:
+        raise ValueError("Missing pages")
+    for a, b in zip(charts, updated):
+        if any(a[k] != b[k] for k in a if not k.startswith("selected")):
+            raise ValueError("The page inputs changed")
+    old_area = sum(float(r["selected_cm2"]) for r in charts)
+    new_area = sum(float(r["selected_cm2"]) for r in updated)
+    contrast("Pages / selected cm²", old_area, new_area)
+    contrast("Pages / oriented cm²", start, start + new_area)
+    print(sum(float(b["selected_cm2"]) > float(a["selected_cm2"])
+              for a, b in zip(charts, updated)), "pages have larger selections")
+
+    values = rows("surface_join/evidence/expansion.csv")
+    sizes = rows("surface_join/evidence/expansion_sizes.csv")
+    for row in values:
+        tag = row["setting"]
+        base = float(row["starting_cm2"])
+        gross = float(row["gross_cm2"])
+        area = sum(float(r["cm2"]) for r in sizes if r["setting"] == tag)
+        other = float(row["boundary_triangles_cm2"]) + float(row["local_faces_cm2"])
+        if not (isclose(area, float(row["patches_cm2"]), abs_tol=1e-6) and
+                isclose(base + area + other, gross, abs_tol=1e-6) and
+                isclose(percent(base, gross), float(row["increase_pct"]), abs_tol=1e-6)):
+            raise ValueError(f"Inconsistent totals for {tag}")
+        contrast(f"Gross / {tag}", base, gross)
+        if tag == "permissive":
+            for cutoff in (1, 9, 64, 1000):
+                large = sum(float(r["cm2"]) for r in sizes
+                            if r["setting"] == tag and int(r["min_faces"]) >= cutoff)
+                print(f"At least {cutoff:4d} grid faces, gross {base+large:.2f} cm²")
+    a, b = [float(r["patches_cm2"]) for r in values[:2]]
+    contrast("Oriented vs boxes / retained patches", a, b)
+    contrast("Oriented vs boxes / gross", base+a, base+b)
     for bins in ("4", ""):
         source = rows(f"surface_join/evidence/order{bins}.csv")
         for key in sorted({r["reference"] for r in source}):

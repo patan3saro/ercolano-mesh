@@ -65,6 +65,12 @@ def figure(site, args):
     xyz, _, _ = read(folder)
     with np.load(args.results/(name+".npz")) as saved:
         base, add = saved["initial"], saved["keep"]
+    compare = getattr(args, "baseline", None)
+    if compare:
+        with np.load(compare/(name+".npz")) as saved:
+            if not np.array_equal(base, saved["initial"]):
+                raise ValueError("the certainty masks must match")
+            before = saved["keep"]
     # The published grayscale rendering starts at the bounding box of valid points.
     # SheetStack's render pitch is 4 native voxels against 20 on this chart.
     valid = np.all(xyz >= 0,axis=2)
@@ -84,20 +90,23 @@ def figure(site, args):
     row=(np.arange(top,top+height)//5+start[0]).clip(0,base.shape[0]-1)
     bg=flat[top:top+height,left:left+width]
     visible=base[np.ix_(row,col)]
-    new=add[np.ix_(row,col)]
     plt.rcParams.update({"font.family":"DejaVu Sans","text.color":INK})
     fig=plt.figure(figsize=(11.6,8.35))
     fig.text(.033,.949, f"PHerc. 800    /    Page {num:03}",size=17.5,weight="bold")
     fig.text(.033,.91,"Same surface window and CT planes. The white box locates the chart detail shown below.",size=10.6,color=SUB)
-    fig.text(.033,.862,"SheetStack   /   certain faces",fontsize=12,weight="bold")
-    fig.text(.516,.862,"Ercolano   /   certain + proposed",fontsize=12,weight="bold")
+    titles = (("Ercolano   /   axis-aligned boxes", "Ercolano   /   oriented bounds")
+              if compare else ("SheetStack   /   certain faces", "Ercolano   /   certain + proposed"))
+    fig.text(.033,.862,titles[0],fontsize=12,weight="bold")
+    fig.text(.516,.862,titles[1],fontsize=12,weight="bold")
     for j in (0,1):
         ax=fig.add_axes([.033+.483*j,.516,.451,.322])
         under=(bg.astype(float)/255)[:,:,None]
         # Context is dimmed. Inside each reference face the source luminance is unchanged.
         rgb=np.repeat(under*.29,3,axis=-1)
         rgb[visible]=under[visible]
-        if j:rgb[new]=np.minimum(1,under[new]*[1,.89,.67]+[.18,.08,0])
+        if j or compare:
+            new=(add if j else before)[np.ix_(row,col)]
+            rgb[new]=np.minimum(1,under[new]*[1,.89,.67]+[.18,.08,0])
         ax.imshow(rgb)
         ax.add_patch(Rectangle(((c-start[1])*5-left,(r-start[0])*5-top),
                      5*(d-c),5*(t-r),ec="white",fc="none",lw=1.25))
@@ -109,17 +118,19 @@ def figure(site, args):
     for k,z in enumerate(levels):
         image=slice_xy(args.level_zero,lo,side,z)
         curves=[]
-        for mask in (base,add):
+        for mask in ((base,add,before) if compare else (base,add)):
             curves.append([np.asarray(line)-lo[:2] for line in section(a,mask[window],z)])
         for j in (0,1):
             x=.032+.483*k+.230*j
             ax=fig.add_axes([x,.124,.222,.296])
-            panel(ax,image,curves[0],curves[1],j)
+            panel(ax,image,curves[0],curves[2] if compare and not j else curves[1],j or compare)
             ax.plot([side*.06,side*.06+25],[side*.92]*2,color="white",linewidth=2.2)
-            ax.set_title(("Input" if j==0 else "With proposals")+f"    Z {z}",size=9.4,color=INK,pad=5)
+            methods = ("Boxes", "Oriented") if compare else ("Input", "With proposals")
+            ax.set_title(methods[j]+f"    Z {z}",size=9.4,color=INK,pad=5)
     fig.text(.033,.082,f"XY origin ({lo[0]}, {lo[1]})   /   {side} × {side} native voxels   /   White bar 216 µm   /   Gaps are left open.",size=9.6,color=SUB)
     fig.text(.033,.044,"Chart adapted from Brilliant Nodes’ SheetStack. CT 20250521135224 by G. Angelotti et al., EduceLab and Vesuvius Challenge. CC BY-NC 4.0.",size=8.25,color=SUB)
-    fig.savefig(args.output/(name+".png"),dpi=165)
+    suffix = "-oriented.png" if compare else ".png"
+    fig.savefig(args.output/(name+suffix),dpi=165)
     plt.close(fig)
 
 
@@ -127,7 +138,10 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ("charts","results","level_zero","output"):
         p.add_argument(arg,type=Path)
+    p.add_argument("--baseline", type=Path, help="directory with the original box selections")
+    p.add_argument("--page", type=int, choices=[s[0] for s in SITES])
     args=p.parse_args()
     args.output.mkdir(exist_ok=True,parents=True)
     for site in SITES:
-        figure(site,args)
+        if args.page is None or site[0] == args.page:
+            figure(site,args)

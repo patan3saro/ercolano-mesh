@@ -2,7 +2,7 @@
 
 Given a reference surface and a second tifxyz grid, which faces of the second grid can we inspect without counting the same space twice? Ercolano reserves the reference faces first. It writes separate triangle patches from the remaining candidates. Every exported vertex comes from a supplied chart. The tool leaves gaps open and preserves each input’s own coordinates.
 
-[Run on your files](#run-on-your-files) · [Real CT comparisons](#what-do-the-proposals-look-like) · [Whole-scroll inventory](#a-second-experiment-across-28-strips) · [Winding comparison](#what-changes-with-the-starting-reconstruction) · [Reproduce](#reproduce-the-measurements)
+[Run on your files](#run-on-your-files) · [Oriented bounds](#follow-the-tilt-of-a-patch) · [Real CT comparisons](#what-do-the-proposals-look-like) · [Whole-scroll inventory](#a-second-experiment-across-28-strips) · [Winding comparison](#what-changes-with-the-starting-reconstruction) · [Reproduce](#reproduce-the-measurements)
 
 ## Run on your files
 
@@ -32,6 +32,42 @@ Each face is split from upper right to lower left. We sum the areas of the two t
 We store conservative axis-aligned bounding boxes of all reference faces in a bit grid, with bins eight voxels wide. Expand a candidate box by the margin along each axis. Reject the face if the expanded box shares even one bin with the reference. Keep four-connected groups of at least nine surviving faces. Reserve them before the next donor. Binning can reject genuinely separate patches. Even a zero margin excludes shared bins. Priority and bin size affect yield.
 
 The test protects against overlap with **previously reserved** charts. It does not check self-overlap within one incoming chart, resolve pre-existing reference duplicates, identify the recto or prove that nearby points belong to the same winding. Mesh thickness is unknown. A six-voxel margin is 51.84 µm here. The bit grid needs about 552 MiB for this volume. Halving the bin width increases its memory cost about eightfold. Do not mix reconstructions.
+
+## Follow the tilt of a patch
+
+An axis-aligned box can fill the gap between two sloping sheets even when their triangles are separated. The optional [oriented bounds](oriented.cpp) use the cross product of the two face diagonals to bound the face between two parallel planes. We keep all four corner offsets, so warped quadrilaterals are allowed. A linear function on either input triangle lies within its vertex extrema. This lets us ignore empty corners of the original box while keeping a conservative bound on both triangles. The clearance expands the bound in all three coordinate directions. A collapsed normal falls back to the full box.
+
+### Test on a single source
+
+We ran both kernels on exactly the same 82 PHerc. 800 pages, holding the order, shape rules, eight-voxel bins, six-voxel margin and nine-face minimum fixed. Both saw **1,172.94 cm²** of certain input and **864.77 cm²** of eligible lower-confidence faces. All coordinates and all confidence labels were unchanged.
+
+| Method | Proposed faces retained | Retained cm² | Relative to certain input | Beats both CT controls and threshold |
+|---|---:|---:|---:|---:|
+| Original boxes | 497,677 | 150.58 | 12.84% | 278 / 949 (29.3%) |
+| Oriented bounds | 775,268 | 234.49 | **19.99%** | 435 / 1,484 (29.3%) |
+
+The new method returned **55.72% more candidate area**. Gains were positive on all 82 pages, largest on page 011 (+5.68 cm²). The masks share 476,901 faces. A further 298,367 faces entered the selection and 20,776 left it. Earlier selections can block later ones. Across all pages, 90.15 cm² entered and 6.25 cm² left, for a net gain of 83.91 cm² before rounding. [Original measurements](evidence/pages.csv) · [Oriented measurements](evidence/pages_oriented.csv)
+
+The [native contrast test](#a-local-check-on-the-ct-signal) used the same 85 chunks in both runs. The median absolute change on selected faces rose from 22.11 to 22.92. The share passing the stronger test was essentially unchanged and remained below 35.4% on certain faces. These data support a larger set of locations to inspect. Sheet continuity and precision remain open questions.
+
+![Same page and CT planes with two Ercolano selection methods. The right view includes more candidate faces and a disconnected segment at the second section.](figures/page028-oriented.png)
+
+The white rectangle on page 028 contains 41 proposed faces in the original run and 85 in the new run. At Z 10408 the amber trace extends along the local boundary. At Z 10513 a second piece appears with a visible gap. We picked this example to illustrate the difference. Inspect neighboring planes before connecting any pieces.
+
+### Reproduce this comparison
+
+Use the [same inputs](#reproduce-the-measurements), unpacked outside the repository. Build the original library and create runs/pages as below first. The optional library works with the same CLI and file formats.
+
+```sh
+g++ -std=c++17 -O3 -fPIC -shared oriented.cpp -o oriented.so
+python test_oriented.py
+BOXES_LIB=./oriented.so python test_join.py
+python join.py --expand --extent 9867 9867 24298 --voxel-um 8.64 --step 20 \
+  --margin 6 --minimum 9 --library ./oriented.so --output runs/oriented data/PHerc0800/page*
+python sampling.py data/PHerc0800 runs/oriented data/0 evidence/audit.sha256
+python figures.py data/PHerc0800 runs/oriented data/0 runs/figures --page 28 --baseline runs/pages
+python -c 'from pathlib import Path; from check import compare; compare(Path("runs/oriented/areas.csv"), "pages_oriented.csv")'
+```
 
 ## What do the proposals look like?
 

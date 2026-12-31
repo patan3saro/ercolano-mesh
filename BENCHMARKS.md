@@ -48,16 +48,19 @@ The first two rows compare native confirmation on different matched subsets of 1
 
 ## Surface selected for review
 
+With unchanged input and filters, the [oriented geometry check](surface_join/README.md#follow-the-tilt-of-a-patch) increased proposed area by **55.72%** on the 82 pages and **28.95%** in the [whole-scroll comparison](surface_join/coverage.md). In the latter the gross inventory grew by 1.24%. These are relative changes from the previous selection method.
+
 For this question Ercolano keeps measured vertices in place and selects patches from existing reconstructions. The gain is the selected area divided by the fixed reference area. An added face can represent another estimate of a previously traced sheet.
 
 | Published comparison | Input in cm² | Added in cm² | Increase |
 |---|---:|---:|---:|
-| SheetStack, 82 pages with a certainty mask | 1,172.94 | 150.58 | **+12.84%** |
+| SheetStack, 82 pages, oriented bounds | 1,172.94 | 234.49 | **+19.99%** |
+| SheetStack, same pages, original boxes | 1,172.94 | 150.58 | **+12.84%** |
 | SheetWalk reference, four-voxel bins | 22,391.20 | 1,000.90 | **+4.47%** |
 | TurnLinks reference, four-voxel bins | 21,387.50 | 1,506.81 | **+7.05%** |
 | Max-Unroll reference, bridge vertices excluded | 20,652.35 | 15.61 | +0.076% |
 
-The page results include lower-confidence faces. On a local sample, only 29.3% of proposed centers beat both translated controls and the threshold, against 35.4% of certain faces. The four rows overlap. [Review the actual CT sections](surface_join/README.md#what-do-the-proposals-look-like) · [Gross area and fragment sizes](surface_join/coverage.md)
+The page results include lower-confidence faces. On a local sample, only 29.3% of proposed centers beat both translated controls and the threshold, against 35.4% of certain faces. The rows overlap. [Review the actual CT sections](surface_join/README.md#what-do-the-proposals-look-like) · [Gross area and fragment sizes](surface_join/coverage.md)
 
 ## Guided correction
 

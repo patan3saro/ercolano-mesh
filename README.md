@@ -21,23 +21,23 @@ On PHerc. 800, the experimental correction increased the area passing a central 
 
 ## How much surface is there on PHerc. 800?
 
-On [scan 20250521135224](https://scrollprize.org/data_browser/PHerc0800), the largest inventory in our [published comparison](surface_join/README.md#what-changes-with-the-starting-reconstruction) is **23,392.10 cm²**. Of this, **1,000.90 cm²** consists of additional patches selected from existing reconstructions. The starting surface already includes estimates. The distinct area of correctly traced papyrus remains unknown.
+On [scan 20250521135224](https://scrollprize.org/data_browser/PHerc0800), changing only Ercolano’s spatial test raised the area selected for review from 1,000.90 to **1,290.64 cm² (+28.95%)**. With the same inputs and clearance, the gross inventory reached **23,681.84 cm²**. The increase in the whole inventory is 1.24%.
 
-A more permissive search reached **24,354.86 cm²**. It admitted isolated faces and weaker evidence. We report it separately because coverage alone cannot tell whether two traces follow the same sheet. [Component counts, controls and external benchmarks](surface_join/coverage.md)
+The largest exploratory inventory reached **26,633.23 cm²** with weaker support and separation rules. The starting geometry includes estimates. Different traces can follow the same sheet. [Component sizes, local controls and external benchmarks](surface_join/coverage.md) explain why the distinct area of correctly traced papyrus remains unknown.
 
 ## How much of a second surface can we keep?
 
 The [patch selection tool](surface_join/README.md) takes tifxyz charts and exports candidate patches as triangles for review. It preserves the input vertices and leaves gaps between patches open. Use it when overlapping reconstructions make it hard to see which parts of a second chart are worth inspecting.
 
-On 82 PHerc. 800 pages from [Brilliant Nodes’ SheetStack](https://github.com/brilliantnodes/sheetstack/tree/21cdd8805185e2514e8ad210c516f2053bbf80e3), the four-corner certainty mask covered 1,172.94 cm². Of 864.77 cm² of other complete faces passing shape checks, **150.58 cm²** survived the separation and patch-size checks. These are lower-confidence locations already present in the charts. We keep them separate from the certain faces. On a local CT sample, 29.3% of the proposals had stronger contrast at the center than at both controls and passed the contrast threshold, compared with 35.4% of the certain faces.
+On all **82 pages** from [Brilliant Nodes’ SheetStack](https://github.com/brilliantnodes/sheetstack/tree/21cdd8805185e2514e8ad210c516f2053bbf80e3), the new orientation-aware test selected more candidate area with no change to the input. The original boxes retained 150.58 cm² and the new bounds retained **234.49 cm² (+55.72%)**. This represents 19.99% of the four-corner certainty mask area. The added faces remain lower-confidence proposals. On a local sample, 29.3% beat both CT controls and the threshold with either method, versus 35.4% of certain faces.
 
-![PHerc. 800 page 028, SheetStack certainty mask and Ercolano proposals above, paired native CT sections at Z 10408 and 10513 below.](surface_join/figures/page028.png)
+![Same PHerc. 800 page and same two native CT slices with the earlier and updated Ercolano patch selectors.](surface_join/figures/page028-oriented.png)
 
-Amber marks candidates. At Z 10513 a candidate follows a visible boundary, but there is no certain trace in that crop to establish continuity. [Three more comparisons, a failure case and commands](surface_join/README.md) · [Areas per page](surface_join/evidence/pages.csv) · [Figure credits and CC BY-NC 4.0 terms](NOTICE.md#surface-comparisons)
+Amber marks candidates. At Z 10513 a separate segment appears and the gap remains open. [Build the new tool and check all 82 pages](surface_join/README.md#follow-the-tilt-of-a-patch) · [Four original CT comparisons including a weak result](surface_join/README.md#what-do-the-proposals-look-like) · [Figure credits and CC BY-NC 4.0 terms](NOTICE.md#surface-comparisons)
 
 A separate experiment starts from [Forrest’s Max-Unroll](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc0800/segments/max-unroll-20261230-RESERVED/README.txt). After excluding bridges and counting shared strip columns once, our triangle inventory covers 20,652.35 cm². Patches from Spiral Fitter and SheetStack contribute another **15.61 cm²** under the geometric checks, for **20,667.96 cm² of candidate geometry**. The two experiments overlap. The area of distinct, correctly traced recto remains unknown.
 
-[Changing the starting reconstruction](surface_join/README.md#what-changes-with-the-starting-reconstruction) changes the result. With SheetWalk first, Ercolano selects **1,000.90 cm²** of additional patches for inspection, bringing the gross inventory to **23,392.10 cm²**. With TurnLinks first, the additions are larger at **1,506.81 cm²**, and the total is smaller at **22,894.31 cm²**. Both starting inventories include low-confidence and estimated surfaces. The added patches come from existing reconstructions. The experiment measures how much passes the geometric checks.
+In the earlier box experiment, [changing the starting reconstruction](surface_join/README.md#what-changes-with-the-starting-reconstruction) changes the result. With SheetWalk first, Ercolano selects **1,000.90 cm²** of additional patches for inspection, bringing the gross inventory to **23,392.10 cm²**. With TurnLinks first, the additions are larger at **1,506.81 cm²**, and the total is smaller at **22,894.31 cm²**. Both starting inventories include low-confidence and estimated surfaces. The added patches come from existing reconstructions. The experiment measures how much passes the geometric checks.
 
 ![Candidate area selected from each of 28 Max-Unroll strips for two starting reconstructions, by vertex grade.](surface_join/figures/order4.png)
 
