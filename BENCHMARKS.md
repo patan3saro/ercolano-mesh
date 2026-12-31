@@ -4,6 +4,12 @@ Which results come from changing the trace itself? We kept the original 3D area 
 
 [CT correction](#correction-on-the-same-input) · [Other tracers](#comparison-with-other-tracers) · [Patch selection](#surface-selected-for-review) · [Guides](#guided-correction) · [Flattening](#flattening-the-same-triangles) · [Speed](#cpu-time-and-gap-repair) · [Reader check](#a-known-letter)
 
+## Net high-confidence coverage on PHerc. 800
+
+With the same eight-voxel proximity rule, Q+ retains 12,358.92 cm², against 11,917.43 cm² for Max-Unroll, 7,450.44 cm² for TurnLinks and 6,348.20 cm² for SheetWalk. The gain over the largest single input is **3.70%**. The highest local CT edge rate belongs to TurnLinks (34.95% against 34.27% for Q+). This experiment measures the yield of selecting existing geometry. The experiments below separately measure how much a correction changes a trace.
+
+[Four annotated cases and all tolerances](surface_join/qplus/README.md) · [Recalculate the comparisons](surface_join/qplus/check.py)
+
 ## Correction on the same input
 
 ![Three comparisons of the share of the same input passing a CT edge check before and after Ercolano correction.](surface_join/figures/correction.png)

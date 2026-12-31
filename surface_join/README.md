@@ -4,6 +4,10 @@ Given a reference surface and a second tifxyz grid, which faces of the second gr
 
 [Run on your files](#run-on-your-files) · [Oriented bounds](#follow-the-tilt-of-a-patch) · [Real CT comparisons](#what-do-the-proposals-look-like) · [Whole-scroll inventory](#a-second-experiment-across-28-strips) · [Winding comparison](#what-changes-with-the-starting-reconstruction) · [Reproduce](#reproduce-the-measurements)
 
+## See the selected surface on PHerc. 800
+
+The [Q+ study](qplus/README.md) follows four regions from the unwrapped scan to paired XY sections. [Plate D](qplus/plate-d.jpg) shows why two nearby patches remain separate. The [area comparison](qplus/README.md#area-and-support) measures high-confidence coverage after discounting likely repeats. The earlier experiments below include broader inventories.
+
 ## Run on your files
 
 From this directory on Linux with Python 3.10+, a C++17 compiler and a fresh output directory:

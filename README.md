@@ -4,6 +4,16 @@ Ercolano provides tools for working with traced papyrus sheets. **Local correcti
 
 [Use the flattening tool](uv_study/README.md) · [Check the CPU measurements](uv_study/flatboi/timing/CPU.md) · [Correct a surface](USAGE.md) · [Sources and credit](NOTICE.md)
 
+## PHerc. 800 · Follow a trace from the surface to the scan
+
+**Ercolano Q+ selects an estimated 12,358.92 cm² of high-confidence surface after discounting likely repeats.** A second source has a nearby trace for 10,666.24 cm² (86.30%). The estimate covers geometry. The amount of distinct readable papyrus remains unknown.
+
+[![Unwrapped PHerc. 800 CT, Q+ selection and two arrows marking the same point on the surface and in the scan.](surface_join/qplus/overview.jpg)](surface_join/qplus/README.md)
+
+[Open the unmarked surface at full size](surface_join/qplus/surface.png) · [Follow one bend](surface_join/qplus/plate-a.jpg) · [Find an isolated patch](surface_join/qplus/plate-b.jpg) · [Check a gap](surface_join/qplus/plate-c.jpg) · [Compare two neighbouring patches](surface_join/qplus/plate-d.jpg)
+
+Under the same measurement rule, Q+ retains **441.49 cm² more (+3.70%)** than the largest individual input, Max-Unroll. The local CT edge check gives 34.27% for Q+ and 34.37% for Max-Unroll. [See the four comparisons, source definitions and sensitivity to overlap](surface_join/qplus/README.md#area-and-support).
+
 ## What does Ercolano change on the same surface?
 
 On PHerc. 800, the experimental correction increased the area passing a central CT edge check from **6,939.53 to 12,170.52 cm²** on the same 18,579.59 cm² of input. That is **5,230.99 cm² more passing the test (+75.38%)**. With the earlier correction on higher-confidence input, the gain under a five-probe check was **59.83%**. The corrections target these edges. Close layers can still attract two traces to the same edge.
@@ -23,7 +33,7 @@ On PHerc. 800, the experimental correction increased the area passing a central 
 
 On [scan 20250521135224](https://scrollprize.org/data_browser/PHerc0800), changing only Ercolano’s spatial test raised the area selected for review from 1,000.90 to **1,290.64 cm² (+28.95%)**. With the same inputs and clearance, the gross inventory reached **23,681.84 cm²**. The increase in the whole inventory is 1.24%.
 
-The largest exploratory inventory reached **26,633.23 cm²** with weaker support and separation rules. The starting geometry includes estimates. Different traces can follow the same sheet. [Component sizes, local controls and external benchmarks](surface_join/coverage.md) explain why the distinct area of correctly traced papyrus remains unknown.
+An earlier exploratory inventory reached **26,633.23 cm²** with weaker support and separation rules. The starting geometry includes estimates. Different traces can follow the same sheet. [Component sizes, local controls and external benchmarks](surface_join/coverage.md) explain why the distinct area of correctly traced papyrus remains unknown.
 
 ## How much of a second surface can we keep?
 

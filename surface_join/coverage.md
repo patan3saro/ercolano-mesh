@@ -2,9 +2,11 @@
 
 The controlled test now selects **1,290.64 cm² of additional candidates**, up from 1,000.90 cm² in the original comparison. Ercolano selects existing faces, keeps their coordinates and leaves gaps open. The key question is how much of this material follows a distinct sheet continuously.
 
+For **net high-confidence area**, see the [Q+ study with annotated CT sections](qplus/README.md). Its spatial estimate and the gross inventories below have different denominators.
+
 ## How far does the expansion go?
 
-**26,633.23 cm²** is the largest gross inventory we measured in the exploratory runs on this scan. This includes estimated regions, potentially different traces of the same sheet and millions of fragments. The controlled comparison below isolates the change made by Ercolano.
+**26,633.23 cm²** was the largest gross inventory in the earlier experiment below. This includes estimated regions, potentially different traces of the same sheet and millions of fragments. The controlled comparison below isolates the change made by Ercolano.
 
 | Setting | Input in cm² | Added in cm² | Gross cm² | Added / input |
 |---|---:|---:|---:|---:|
